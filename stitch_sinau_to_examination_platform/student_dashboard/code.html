@@ -237,10 +237,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </header>
 
-      <!-- Page Body -->
-      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
-        <!-- Full-Width Deep-Blue Greeting Banner -->
-        <section aria-label="Sambutan Siswa" class="relative overflow-hidden bg-primary text-on-primary rounded-2xl p-gutter-lg shadow-hero animate-fade-up">
+      <!-- Page Body: 2-Column Reference Layout (matching Dashboard Guru) -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left Column (8 cols): Greeting Banner, 4 KPI Summary Cards, & Daftar Jadwal Ujian Siswa -->
+        <div class="xl:col-span-8 flex flex-col gap-gutter-lg">
+          <!-- Deep-Blue Greeting Banner -->
+          <section aria-label="Sambutan Siswa" class="relative overflow-hidden bg-primary text-on-primary rounded-2xl p-gutter-lg shadow-hero animate-fade-up">
           <div class="pointer-events-none absolute -right-8 -top-10 w-44 h-44 rounded-full bg-on-primary/10" aria-hidden="true"></div>
           <div class="pointer-events-none absolute right-20 -bottom-12 w-32 h-32 rounded-full bg-on-primary/10" aria-hidden="true"></div>
           <div class="pointer-events-none absolute right-6 top-4 w-16 h-16 rounded-full border-4 border-on-primary/20" aria-hidden="true"></div>
@@ -263,87 +265,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
 
         <!-- 4 KPI Summary Cards -->
-        <section aria-label="Ringkasan Jadwal Ujian" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md animate-fade-up-delay-1">
-          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-card flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers</span>
+        <section aria-label="Ringkasan Jadwal Ujian" class="grid grid-cols-2 lg:grid-cols-4 gap-3 animate-fade-up-delay-1">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-card flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span>
             </div>
             <div class="min-w-0">
               <p class="font-headline text-headline-sm text-on-surface tabular-nums leading-tight">14</p>
-              <p class="font-title text-label-md text-on-surface truncate">Total Jadwal</p>
-              <p class="font-body text-label-sm text-on-surface-variant truncate">Ujian Terdaftar</p>
+              <p class="font-title text-[12.5px] leading-tight text-on-surface">Total Jadwal</p>
+              <p class="font-body text-[11px] leading-tight text-on-surface-variant">Ujian Terdaftar</p>
             </div>
           </div>
 
-          <div class="bg-surface-container-lowest border-2 border-success/50 rounded-2xl p-4 shadow-card flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-success-container text-on-success-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_circle</span>
+          <div class="bg-surface-container-lowest border-2 border-success/50 rounded-2xl p-3.5 shadow-card flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
             </div>
             <div class="min-w-0">
               <p class="font-headline text-headline-sm text-on-success-container tabular-nums leading-tight">1</p>
-              <p class="font-title text-label-md text-on-surface truncate">Sedang Berlangsung</p>
-              <p class="font-body text-label-sm text-on-surface-variant truncate">Sesi Aktif / Siap</p>
+              <p class="font-title text-[12.5px] leading-tight text-on-surface">Berlangsung</p>
+              <p class="font-body text-[11px] leading-tight text-on-surface-variant">Sesi Aktif / Siap</p>
             </div>
           </div>
 
-          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-card flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">schedule</span>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-card flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
             </div>
             <div class="min-w-0">
               <p class="font-headline text-headline-sm text-primary tabular-nums leading-tight">2</p>
-              <p class="font-title text-label-md text-on-surface truncate">Akan Datang</p>
-              <p class="font-body text-label-sm text-on-surface-variant truncate">Jadwal Mendatang</p>
+              <p class="font-title text-[12.5px] leading-tight text-on-surface">Akan Datang</p>
+              <p class="font-body text-[11px] leading-tight text-on-surface-variant">Jadwal Mendatang</p>
             </div>
           </div>
 
-          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-4 shadow-card flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">done_all</span>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-3.5 shadow-card flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">done_all</span>
             </div>
             <div class="min-w-0">
               <p class="font-headline text-headline-sm text-on-surface tabular-nums leading-tight">11</p>
-              <p class="font-title text-label-md text-on-surface truncate">Selesai</p>
-              <p class="font-body text-label-sm text-on-surface-variant truncate">Tersimpan di Server</p>
+              <p class="font-title text-[12.5px] leading-tight text-on-surface">Selesai</p>
+              <p class="font-body text-[11px] leading-tight text-on-surface-variant">Tersimpan Server</p>
             </div>
           </div>
         </section>
-
-        <!-- 2-Column Content Grid -->
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
-          <!-- Left Column (8 cols): Daftar Jadwal Ujian Siswa + Progres -->
-          <div class="xl:col-span-8 flex flex-col gap-gutter-lg">
-            <!-- Daftar Jadwal Ujian Siswa Card -->
-            <section aria-label="Daftar Jadwal Ujian Siswa" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg shadow-card flex flex-col gap-gutter-md animate-fade-up-delay-1">
-              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div class="flex flex-col gap-1">
-                  <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2" data-design-text-token="headline-sm">
-                    <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">calendar_month</span>
-                    <span>Daftar Jadwal Ujian Siswa</span>
-                  </h2>
-                  <p class="font-body text-body-sm text-on-surface-variant text-balance">Seluruh jadwal ujian resmi yang ditugaskan untuk kelas dan rombel Anda.</p>
-                </div>
-                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0 self-start">
-                  14 Jadwal Terdaftar
-                </span>
-              </div>
-
-              <!-- Filter Tabs -->
-              <div role="tablist" aria-label="Filter status jadwal ujian" class="flex flex-wrap items-center gap-2 pt-1">
-                <button type="button" role="tab" aria-selected="false" data-filter="berlangsung" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  Sedang Berlangsung (1)
-                </button>
-                <button type="button" role="tab" aria-selected="false" data-filter="mendatang" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  Akan Datang (2)
-                </button>
-                <button type="button" role="tab" aria-selected="false" data-filter="selesai" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  Selesai (11)
-                </button>
-                <button type="button" role="tab" aria-selected="true" data-filter="semua" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-primary text-on-primary shadow-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  Semua (14)
-                </button>
-              </div>
-            </section>
 
             <!-- Schedule List Container (2-Column Card Grid) -->
             <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
@@ -560,8 +526,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           </div>
 
-          <!-- Right Column (4 cols): Profil Siswa, Progres & Kehadiran Try Out, & Tata Tertib Ujian CBT -->
-          <div class="xl:col-span-4 flex flex-col gap-gutter-lg self-stretch">
+          <!-- Right Column (4 cols): Profil Siswa & Progres & Kehadiran Try Out -->
+          <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
             <!-- Top-Right Card: Student Identity Card -->
             <section aria-label="Profil Siswa" class="relative bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-card overflow-hidden animate-fade-up-delay-1">
               <a href="../sunting_profil_siswa/code.html" class="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-sm transition-colors z-10" aria-label="Sunting Profil Siswa" title="Sunting Profil">
@@ -688,46 +654,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
             </section>
-
-            <!-- TATA TERTIB UJIAN CBT (Memanjang ke bawah) -->
-            <section aria-label="Tata Tertib Ujian CBT" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg shadow-card animate-fade-up-delay-2 flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center gap-2 pb-2 border-b border-outline-variant">
-                  <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">gpp_maybe</span>
-                  <h2 class="font-headline text-title-md text-on-surface uppercase tracking-wide" data-design-text-token="title-md">TATA TERTIB UJIAN CBT</h2>
-                </div>
-
-                <ul class="flex flex-col gap-4 font-body text-body-sm text-on-surface-variant">
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                    <span>Wajib menggunakan perangkat komputer atau laptop di lab sekolah.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                    <span>Dilarang membuka tab browser lain atau keluar dari mode layar penuh.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                    <span>Jawaban tersimpan otomatis ke server secara realtime setiap pergantian butir soal.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                    <span>Pastikan memasukkan token resmi yang dibagikan oleh Pengawas Ruangan.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                    <span>Segera laporkan kepada Pengawas jika terjadi kendala teknis atau soal tidak terbaca.</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="rounded-xl bg-surface-container-low border border-outline-variant p-3.5 flex items-center gap-2.5 text-on-surface-variant">
-                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">verified_user</span>
-                <span class="font-body text-[12px] leading-snug">Sistem memantau integritas sesi secara otomatis selama ujian berlangsung.</span>
-              </div>
-            </section>
           </div>
-        </div>
       </main>
     </div>
   </div>
