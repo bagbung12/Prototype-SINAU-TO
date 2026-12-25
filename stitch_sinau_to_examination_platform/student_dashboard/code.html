@@ -311,6 +311,38 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
+            <!-- Daftar Jadwal Ujian Siswa Card -->
+            <section aria-label="Daftar Jadwal Ujian Siswa" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg shadow-card flex flex-col gap-gutter-md animate-fade-up-delay-1">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-headline text-headline-sm text-on-surface flex items-center gap-2" data-design-text-token="headline-sm">
+                    <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">calendar_month</span>
+                    <span>Daftar Jadwal Ujian Siswa</span>
+                  </h2>
+                  <p class="font-body text-body-sm text-on-surface-variant text-balance">Seluruh jadwal ujian resmi yang ditugaskan untuk kelas dan rombel Anda.</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0 self-start">
+                  14 Jadwal Terdaftar
+                </span>
+              </div>
+
+              <!-- Filter Tabs -->
+              <div role="tablist" aria-label="Filter status jadwal ujian" class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" role="tab" aria-selected="true" data-filter="berlangsung" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-primary text-on-primary shadow-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  Sedang Berlangsung (1)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="mendatang" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  Akan Datang (2)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="selesai" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  Selesai (11)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="semua" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  Semua (14)
+                </button>
+              </div>
+            </section>
+
             <!-- Schedule List Container (2-Column Card Grid) -->
             <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
               <!-- Card 1: Sedang Berlangsung (Matematika) -->
@@ -695,7 +727,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     (function () {
-      var activeFilter = 'semua';
+      var activeFilter = 'berlangsung';
       var searchInput = document.querySelector('input[type="search"]');
       var tabs = document.querySelectorAll('.schedule-tab');
       var items = document.querySelectorAll('.schedule-item');
@@ -743,6 +775,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (searchInput) {
         searchInput.addEventListener('input', applyFilter);
       }
+
+      applyFilter();
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       function formatID(val, dec) {

@@ -331,7 +331,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
               <!-- Filter Tabs -->
               <div role="tablist" aria-label="Filter status jadwal ujian" class="flex flex-wrap items-center gap-2 pt-1">
-                <button type="button" role="tab" aria-selected="false" data-filter="berlangsung" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <button type="button" role="tab" aria-selected="true" data-filter="berlangsung" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-primary text-on-primary shadow-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   Sedang Berlangsung (1)
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-filter="mendatang" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
@@ -340,7 +340,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" role="tab" aria-selected="false" data-filter="selesai" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   Selesai (11)
                 </button>
-                <button type="button" role="tab" aria-selected="true" data-filter="semua" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-primary text-on-primary shadow-card transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <button type="button" role="tab" aria-selected="false" data-filter="semua" class="schedule-tab px-3.5 py-2 rounded-xl font-label text-label-sm bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   Semua (14)
                 </button>
               </div>
@@ -740,7 +740,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     (function () {
-      var activeFilter = 'semua';
+      var activeFilter = 'berlangsung';
       var searchInput = document.querySelector('input[type="search"]');
       var tabs = document.querySelectorAll('.schedule-tab');
       var items = document.querySelectorAll('.schedule-item');
@@ -788,6 +788,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (searchInput) {
         searchInput.addEventListener('input', applyFilter);
       }
+
+      applyFilter();
     })();
   </script>
 
