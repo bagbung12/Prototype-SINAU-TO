@@ -299,12 +299,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
-        <!-- 1. Metrik Data Master Sekolah (4 cards) -->
+        <!-- 1. Metrik Data Master Sekolah (5 cards) -->
         <section aria-label="Metrik Data Master Sekolah" class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Metrik Data Master Sekolah</h2>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3 animate-fade-up">
               <div class="flex flex-col gap-1">
                 <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Total Siswa</span>
@@ -348,10 +348,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <a href="../mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Kelola Mapel" title="Kelola Mapel" data-tooltip="Kelola Mapel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3 animate-fade-up-delay-2">
+              <div class="flex flex-col gap-1">
+                <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ujian Berlangsung</span>
+                <div class="flex items-baseline gap-1.5">
+                  <p class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg" data-count-to="1" data-decimals="0">1</p>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sesi Aktif</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">Susulan IPA - Tasya • 12:00 - 13:30 WIB</p>
+              </div>
+              <a href="../monitoring_soal_pengawas/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Live Monitor" title="Live Monitor" data-tooltip="Live Monitor"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
           </div>
         </section>
 
-        <!-- 2. Status Operasional CBT Realtime (4 cards) -->
+        <!-- 2. Status Operasional CBT Realtime (Distribusi Rombel + Status Sesi & Kehadiran) -->
         <section aria-label="Status Operasional CBT Realtime" class="flex flex-col gap-gutter-sm animate-fade-up-delay-1">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Status Operasional CBT Realtime</h2>
@@ -360,23 +372,85 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span>1 Ujian Sedang Berlangsung</span>
             </a>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between gap-3">
-              <div class="flex flex-col gap-2">
-                <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ujian Berlangsung</span>
-                <div class="flex items-baseline gap-1.5">
-                  <p class="font-headline text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg" data-count-to="1" data-decimals="0">1</p>
-                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sesi Aktif</span>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+            <!-- Donut Chart: Distribusi Rombel -->
+            <article aria-label="Distribusi Rombel" class="lg:col-span-5 h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Distribusi Rombel</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sebaran 108 siswa aktif pada 5 rombongan belajar</p>
                 </div>
-                <p class="font-body text-body-sm text-on-surface-variant">Susulan IPA - Tasya • 12:00 - 13:30 WIB</p>
+                <a href="../data_rombel/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Lihat Semua" title="Lihat Semua" data-tooltip="Lihat Semua"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
               </div>
-              <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
-                <a href="../monitoring_soal_pengawas/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Live Monitor" title="Live Monitor" data-tooltip="Live Monitor"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+
+              <div class="flex flex-col items-center justify-center gap-6 py-2 my-auto">
+                <div class="relative w-60 h-60 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" role="img" aria-label="Diagram donat distribusi rombel: VII A 22 siswa, VII B 18 siswa, VIII A 22 siswa, VIII B 24 siswa, IX A 22 siswa">
+                    <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" class="stroke-surface-container"></circle>
+                    <!-- VII A: 22/108 (74.23 of 364.42) -->
+                    <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="74.23 364.42" stroke-dashoffset="0" stroke-linecap="butt" class="stroke-primary"></circle>
+                    <!-- VII B: 18/108 (60.74 of 364.42) -->
+                    <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="60.74 364.42" stroke-dashoffset="-74.23" stroke-linecap="butt" class="stroke-royal-blue"></circle>
+                    <!-- VIII A: 22/108 (74.23 of 364.42) -->
+                    <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="74.23 364.42" stroke-dashoffset="-134.97" stroke-linecap="butt" class="stroke-secondary"></circle>
+                    <!-- VIII B: 24/108 (80.98 of 364.42) -->
+                    <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="80.98 364.42" stroke-dashoffset="-209.20" stroke-linecap="butt" class="stroke-success"></circle>
+                    <!-- IX A: 22/108 (74.24 of 364.42) -->
+                    <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="74.24 364.42" stroke-dashoffset="-290.18" stroke-linecap="butt" class="stroke-warning"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">108</span>
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Siswa</span>
+                  </div>
+                </div>
+
+                <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+                      <span class="font-label text-label-md text-on-surface">VII A</span>
+                    </div>
+                    <span class="font-mono text-label-md text-on-surface tabular-nums">22 Siswa</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-royal-blue shrink-0"></span>
+                      <span class="font-label text-label-md text-on-surface">VII B</span>
+                    </div>
+                    <span class="font-mono text-label-md text-on-surface tabular-nums">18 Siswa</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
+                      <span class="font-label text-label-md text-on-surface">VIII A</span>
+                    </div>
+                    <span class="font-mono text-label-md text-on-surface tabular-nums">22 Siswa</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+                      <span class="font-label text-label-md text-on-surface">VIII B</span>
+                    </div>
+                    <span class="font-mono text-label-md text-on-surface tabular-nums">24 Siswa</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0"></span>
+                      <span class="font-label text-label-md text-on-surface">IX A</span>
+                    </div>
+                    <span class="font-mono text-label-md text-on-surface tabular-nums">22 Siswa</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant">TA 2026/2027 • 5 Rombel</span>
+                <span class="font-label text-label-md text-on-surface tabular-nums">Rata-rata 21,6 siswa</span>
               </div>
             </article>
 
             <!-- Donut Chart: Status Sesi & Peserta -->
-            <article class="lg:col-span-8 h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card flex flex-col justify-between gap-3">
+            <article class="lg:col-span-7 h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card flex flex-col justify-between gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-col gap-0.5">
                   <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Status Sesi &amp; Kehadiran Peserta</h3>
@@ -569,85 +643,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
         </section>
 
-        <!-- 4. Distribusi Rombel (5 cols) + Jadwal & Sesi Ujian Terdekat & Akses Cepat (7 cols) -->
+        <!-- 4. Kalender Jadwal Ujian (7 cols) + Akses Cepat Modul Utama (5 cols) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch animate-fade-up-delay-1">
-          <!-- Donut Chart: Distribusi Rombel -->
-          <section aria-label="Distribusi Rombel" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-card flex flex-col justify-between gap-gutter-md">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex flex-col gap-0.5">
-                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Distribusi Rombel</h2>
-                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sebaran 108 siswa aktif pada 5 rombongan belajar</p>
-              </div>
-              <a href="../data_rombel/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Lihat Semua" title="Lihat Semua" data-tooltip="Lihat Semua"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
-            </div>
-
-            <div class="flex flex-col items-center justify-center gap-6 py-2 my-auto">
-              <div class="relative w-72 h-72 shrink-0 flex items-center justify-center">
-                <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" role="img" aria-label="Diagram donat distribusi rombel: VII A 22 siswa, VII B 18 siswa, VIII A 22 siswa, VIII B 24 siswa, IX A 22 siswa">
-                  <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" class="stroke-surface-container"></circle>
-                  <!-- VII A: 22/108 (74.23 of 364.42) -->
-                  <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="74.23 364.42" stroke-dashoffset="0" stroke-linecap="butt" class="stroke-primary"></circle>
-                  <!-- VII B: 18/108 (60.74 of 364.42) -->
-                  <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="60.74 364.42" stroke-dashoffset="-74.23" stroke-linecap="butt" class="stroke-royal-blue"></circle>
-                  <!-- VIII A: 22/108 (74.23 of 364.42) -->
-                  <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="74.23 364.42" stroke-dashoffset="-134.97" stroke-linecap="butt" class="stroke-secondary"></circle>
-                  <!-- VIII B: 24/108 (80.98 of 364.42) -->
-                  <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="80.98 364.42" stroke-dashoffset="-209.20" stroke-linecap="butt" class="stroke-success"></circle>
-                  <!-- IX A: 22/108 (74.24 of 364.42) -->
-                  <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="74.24 364.42" stroke-dashoffset="-290.18" stroke-linecap="butt" class="stroke-warning"></circle>
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">108</span>
-                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Siswa</span>
-                </div>
-              </div>
-
-              <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
-                    <span class="font-label text-label-md text-on-surface">VII A</span>
-                  </div>
-                  <span class="font-mono text-label-md text-on-surface tabular-nums">22 Siswa</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-royal-blue shrink-0"></span>
-                    <span class="font-label text-label-md text-on-surface">VII B</span>
-                  </div>
-                  <span class="font-mono text-label-md text-on-surface tabular-nums">18 Siswa</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-secondary shrink-0"></span>
-                    <span class="font-label text-label-md text-on-surface">VIII A</span>
-                  </div>
-                  <span class="font-mono text-label-md text-on-surface tabular-nums">22 Siswa</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
-                    <span class="font-label text-label-md text-on-surface">VIII B</span>
-                  </div>
-                  <span class="font-mono text-label-md text-on-surface tabular-nums">24 Siswa</span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-warning shrink-0"></span>
-                    <span class="font-label text-label-md text-on-surface">IX A</span>
-                  </div>
-                  <span class="font-mono text-label-md text-on-surface tabular-nums">22 Siswa</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
-              <span class="font-body text-body-sm text-on-surface-variant">TA 2026/2027 • 5 Rombel</span>
-              <span class="font-label text-label-md text-on-surface tabular-nums">Rata-rata 21,6 siswa</span>
-            </div>
-          </section>
-
-          <!-- Kalender Jadwal Ujian + Akses Cepat Modul Utama -->
+          <!-- Kalender Jadwal Ujian -->
           <section aria-label="Kalender Jadwal Ujian" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-card flex flex-col justify-between gap-gutter-md">
             <div class="flex flex-col gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -698,34 +696,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
             </div>
+          </section>
 
-            <!-- Akses Cepat Modul Utama -->
-            <div class="flex flex-col gap-3 pt-3 border-t border-outline-variant">
-              <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Akses Cepat Modul Utama</span>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <a href="../manajemen_soal/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-2.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+          <!-- Akses Cepat Modul Utama -->
+          <section aria-label="Akses Cepat Modul Utama" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-card flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Akses Cepat Modul Utama</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pintasan cepat pengelolaan soal, jadwal, dan analitik ujian</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <a href="../manajemen_soal/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
                   <div class="min-w-0 flex flex-col">
                     <span class="font-title text-label-md text-on-surface">Manajemen Soal</span>
                     <span class="font-body text-label-sm text-on-surface-variant">Paket &amp; Butir Soal</span>
                   </div>
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
                 </a>
-                <a href="../manajemen_jadwal_ujian/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-2.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+                <a href="../manajemen_jadwal_ujian/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
                   <div class="min-w-0 flex flex-col">
                     <span class="font-title text-label-md text-on-surface">Jadwal Ujian</span>
                     <span class="font-body text-label-sm text-on-surface-variant">Atur Token &amp; Waktu</span>
                   </div>
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
                 </a>
-                <a href="../monitoring_soal_pengawas/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-2.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+                <a href="../monitoring_soal_pengawas/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
                   <div class="min-w-0 flex flex-col">
                     <span class="font-title text-label-md text-on-surface">Live Monitor</span>
                     <span class="font-body text-label-sm text-on-surface-variant">Pantau Realtime</span>
                   </div>
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
                 </a>
-                <a href="../hasil_analitik/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-2.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+                <a href="../hasil_analitik/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
                   <div class="min-w-0 flex flex-col">
                     <span class="font-title text-label-md text-on-surface">Rekap Nilai</span>
                     <span class="font-body text-label-sm text-on-surface-variant">Analisis Soal &amp; Excel</span>
                   </div>
+                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
                 </a>
               </div>
             </div>

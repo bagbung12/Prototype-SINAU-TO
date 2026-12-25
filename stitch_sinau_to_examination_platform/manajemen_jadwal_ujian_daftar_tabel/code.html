@@ -307,15 +307,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="schedule-total-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-on-surface">80 Jadwal</span>
           </div>
 
-          <!-- Session Category Pills + Room & Search Controls -->
-          <div class="px-5 py-3.5 border-b-2 border-outline bg-surface-container-low flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <!-- Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Kategori Sesi Ujian">
-              <button type="button" data-session="all" onclick="setSessionFilter(&#39;all&#39;, this)" class="session-tab px-3.5 py-1.5 rounded-full border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors">Semua Sesi</button>
-              <button type="button" data-session="Ujian Utama" onclick="setSessionFilter(&#39;Ujian Utama&#39;, this)" class="session-tab px-3.5 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm transition-colors">Ujian Utama</button>
-              <button type="button" data-session="Ujian Berlangsung" onclick="setSessionFilter(&#39;Ujian Berlangsung&#39;, this)" class="session-tab px-3.5 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm transition-colors">Ujian Berlangsung</button>
-              <button type="button" data-session="Ujian Susulan" onclick="setSessionFilter(&#39;Ujian Susulan&#39;, this)" class="session-tab px-3.5 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm transition-colors">Ujian Susulan</button>
-              <button type="button" data-session="Ujian Selesai" onclick="setSessionFilter(&#39;Ujian Selesai&#39;, this)" class="session-tab px-3.5 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm transition-colors">Ujian Selesai</button>
+          <!-- Session Filter Button + Room & Search Controls -->
+          <div class="px-5 py-3.5 border-b-2 border-outline bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+            <!-- Compact Filter Button Dropdown -->
+            <div class="relative" id="session-filter-wrap">
+              <button type="button" id="session-filter-btn" onclick="toggleSessionFilterMenu(event)" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md border border-outline bg-surface-container-lowest hover:bg-surface-container-low hover:border-primary text-on-surface font-label text-label-sm transition-colors duration-state-change shadow-xs">
+                <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">tune</span>
+                <span id="session-filter-label">Filter: Semua Sesi</span>
+                <span class="material-symbols-outlined text-[17px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="session-filter-menu" role="listbox" aria-label="Filter Kategori Sesi Ujian" class="hidden absolute left-0 mt-1.5 w-52 rounded-lg border border-outline bg-surface-container-lowest shadow-float py-1.5 z-30">
+                <button type="button" data-session="all" onclick="setSessionFilter('all', this)" class="session-tab w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 font-label text-label-sm bg-primary-container/60 text-on-primary-container transition-colors">
+                  <span>Semua Sesi</span>
+                  <span class="session-check material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" data-session="Ujian Utama" onclick="setSessionFilter('Ujian Utama', this)" class="session-tab w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 font-label text-label-sm text-on-surface hover:bg-surface-container-low transition-colors">
+                  <span>Ujian Utama</span>
+                  <span class="session-check material-symbols-outlined text-[16px] hidden" aria-hidden="true">check</span>
+                </button>
+                <button type="button" data-session="Ujian Berlangsung" onclick="setSessionFilter('Ujian Berlangsung', this)" class="session-tab w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 font-label text-label-sm text-on-surface hover:bg-surface-container-low transition-colors">
+                  <span>Ujian Berlangsung</span>
+                  <span class="session-check material-symbols-outlined text-[16px] hidden" aria-hidden="true">check</span>
+                </button>
+                <button type="button" data-session="Ujian Susulan" onclick="setSessionFilter('Ujian Susulan', this)" class="session-tab w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 font-label text-label-sm text-on-surface hover:bg-surface-container-low transition-colors">
+                  <span>Ujian Susulan</span>
+                  <span class="session-check material-symbols-outlined text-[16px] hidden" aria-hidden="true">check</span>
+                </button>
+                <button type="button" data-session="Ujian Selesai" onclick="setSessionFilter('Ujian Selesai', this)" class="session-tab w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 font-label text-label-sm text-on-surface hover:bg-surface-container-low transition-colors">
+                  <span>Ujian Selesai</span>
+                  <span class="session-check material-symbols-outlined text-[16px] hidden" aria-hidden="true">check</span>
+                </button>
+              </div>
             </div>
 
             <!-- Room Filter & Search -->
@@ -422,15 +444,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline font-label text-[11px] text-on-surface-variant">' + item.statusLabel + '</span>';
     }
 
+    function toggleSessionFilterMenu(e) {
+      if (e) e.stopPropagation();
+      var menu = document.getElementById('session-filter-menu');
+      var btn = document.getElementById('session-filter-btn');
+      var isHidden = menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    }
+
+    document.addEventListener('click', function (e) {
+      var wrap = document.getElementById('session-filter-wrap');
+      var menu = document.getElementById('session-filter-menu');
+      var btn = document.getElementById('session-filter-btn');
+      if (wrap && menu && !wrap.contains(e.target)) {
+        menu.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     function setSessionFilter(session, btn) {
       activeSession = session;
       currentPage = 1;
       document.querySelectorAll('.session-tab').forEach(function (t) {
-        t.className = 'session-tab px-3.5 py-1.5 rounded-full border border-outline bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary font-label text-label-sm transition-colors';
+        t.className = 'session-tab w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 font-label text-label-sm text-on-surface hover:bg-surface-container-low transition-colors';
+        var chk = t.querySelector('.session-check');
+        if (chk) chk.classList.add('hidden');
       });
       if (btn) {
-        btn.className = 'session-tab px-3.5 py-1.5 rounded-full border border-primary bg-primary text-on-primary font-label text-label-sm transition-colors';
+        btn.className = 'session-tab w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 font-label text-label-sm bg-primary-container/60 text-on-primary-container transition-colors';
+        var activeChk = btn.querySelector('.session-check');
+        if (activeChk) activeChk.classList.remove('hidden');
       }
+      var lbl = document.getElementById('session-filter-label');
+      if (lbl) lbl.textContent = 'Filter: ' + (session === 'all' ? 'Semua Sesi' : session);
+      var menu = document.getElementById('session-filter-menu');
+      var trigger = document.getElementById('session-filter-btn');
+      if (menu) menu.classList.add('hidden');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
       renderTable();
     }
 
