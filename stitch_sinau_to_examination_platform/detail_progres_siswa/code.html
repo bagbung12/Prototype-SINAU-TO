@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -286,7 +286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section aria-label="Header Progres Siswa" class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 animate-fade-up">
           <div class="flex flex-col gap-1">
             <div class="flex flex-wrap items-center gap-2 font-label text-label-sm text-on-surface-variant">
-              <a href="../live_monitoring_detail/code.html" class="hover:text-on-primary-container">← Kembali ke Live Monitoring Detail</a>
+              <a href="../live_monitoring_detail/code.html" class="hover:text-on-primary-container inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Kembali ke Live Monitoring Detail" title="Kembali ke Live Monitoring Detail" data-tooltip="Kembali ke Live Monitoring Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></a>
               <span>•</span>
               <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-[11px] uppercase">Sedang Mengerjakan</span>
             </div>
@@ -297,14 +297,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-warning/40 bg-warning-container text-on-warning-container font-label text-label-sm hover:bg-warning-container/80 transition-colors">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">more_time</span>
-              <span>Tambah Waktu (+ Menit)</span>
-            </button>
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-error/40 bg-error-container text-on-error-container font-label text-label-sm hover:bg-error-container/80 transition-colors">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">stop_circle</span>
-              <span>Stop Sesi Siswa</span>
-            </button>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-warning/40 bg-warning-container text-on-warning-container hover:bg-warning-container/80 transition-colors justify-center w-9 rounded-lg shrink-0" aria-label="Tambah Waktu (+ Menit)" title="Tambah Waktu (+ Menit)" data-tooltip="Tambah Waktu (+ Menit)"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_time</span></button>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-error/40 bg-error-container text-on-error-container hover:bg-error-container/80 transition-colors justify-center w-9 rounded-lg shrink-0" aria-label="Stop Sesi Siswa" title="Stop Sesi Siswa" data-tooltip="Stop Sesi Siswa"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">stop_circle</span></button>
           </div>
         </section>
 
@@ -361,135 +355,135 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="grid grid-cols-5 sm:grid-cols-10 gap-2.5">
             <!-- 1 - 5: Dijawab -->
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>1</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: A</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>2</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: C</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>3</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: B</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>4</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: D</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>5</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: E</span>
             </div>
 
             <!-- 6: Ragu -->
-            <div class="h-12 rounded-lg bg-warning-container border border-warning/40 text-on-warning-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-warning-container border border-warning/40 text-on-warning-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>6</span>
-              <span class="text-[10px] font-label font-normal">Ragu</span>
+              <span class="text-[10px] font-mono font-bold">Ragu • B</span>
             </div>
 
             <!-- 7 - 13: Dijawab -->
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>7</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: A</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>8</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: D</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>9</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: C</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>10</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: E</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>11</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: B</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>12</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: A</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>13</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: D</span>
             </div>
 
             <!-- 14: Ragu -->
-            <div class="h-12 rounded-lg bg-warning-container border border-warning/40 text-on-warning-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-warning-container border border-warning/40 text-on-warning-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>14</span>
-              <span class="text-[10px] font-label font-normal">Ragu</span>
+              <span class="text-[10px] font-mono font-bold">Ragu • C</span>
             </div>
 
             <!-- 15 - 17: Dijawab -->
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>15</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: E</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>16</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: B</span>
             </div>
-            <div class="h-12 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
+            <div class="h-14 rounded-lg bg-success-container border border-success/30 text-on-success-container flex flex-col items-center justify-center font-mono text-[13px] font-semibold">
               <span>17</span>
-              <span class="text-[10px] font-label font-normal">Dijawab</span>
+              <span class="text-[11px] font-mono font-bold">Jwb: A</span>
             </div>
 
             <!-- 18: Sedang Dikerjakan -->
-            <div class="h-12 rounded-lg bg-primary text-on-primary ring-2 ring-primary/30 flex flex-col items-center justify-center font-mono text-[13px] font-bold shadow-xs">
+            <div class="h-14 rounded-lg bg-primary text-on-primary ring-2 ring-primary/30 flex flex-col items-center justify-center font-mono text-[13px] font-bold shadow-xs">
               <span>18</span>
               <span class="text-[10px] font-label font-medium">Aktif</span>
             </div>
 
             <!-- 19 - 30: Belum Dijawab -->
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>19</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>20</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>21</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>22</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>23</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>24</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>25</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>26</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>27</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>28</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>29</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
-            <div class="h-12 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
+            <div class="h-14 rounded-lg bg-surface-container-low border border-outline-variant text-on-surface-variant flex flex-col items-center justify-center font-mono text-[13px]">
               <span>30</span>
               <span class="text-[10px] font-label">Belum</span>
             </div>
@@ -550,13 +544,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
   </script>
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
+
 
 
 </body></html>

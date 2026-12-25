@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -231,7 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md">Monitoring Ujian</span>
             </a>
             <a href="../hasil_analitik/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">assignment_turned_in</span>
+              <span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment_turned_in</span>
               <span data-design-text-token="label-md">Hasil Ujian</span>
             </a>
             <a href="../laporan_kesalahan_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
@@ -282,10 +282,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section aria-label="Header Hasil Ujian Mapel" class="flex flex-col lg:flex-row lg:items-start justify-between gap-2.5 animate-fade-up">
           <div class="flex flex-col gap-0.5 min-w-0">
             <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-label">
-              <a href="../hasil_analitik/code.html" class="inline-flex items-center gap-1 text-on-primary-container hover:underline font-medium">
-                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">arrow_back</span>
-                Kembali ke Daftar Mapel
-              </a>
+              <a href="../hasil_analitik/code.html" class="inline-flex items-center text-on-primary-container hover:underline justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Kembali ke Daftar Mapel" title="Kembali ke Daftar Mapel" data-tooltip="Kembali ke Daftar Mapel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></a>
               <span class="text-on-surface-variant">•</span>
               <span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-[9.5px] font-semibold">BIN</span>
               <span class="text-on-surface-variant">• SINAU • SMP UNY LABSCHOOL</span>
@@ -301,18 +298,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex flex-wrap lg:justify-end items-center gap-1.5 lg:max-w-[520px] shrink-0">
-            <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-warning-container text-on-warning-container hover:opacity-90 font-label text-[10.5px] font-semibold">
-              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">sync</span>
-              Hitung Ulang Nilai
-            </button>
-            <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-primary text-on-primary hover:bg-primary-hover font-label text-[10.5px] font-semibold">
-              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">public</span>
-              Publikasikan ke Siswa
-            </button>
-            <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-primary text-on-primary hover:bg-primary-hover font-label text-[10.5px] font-semibold">
-              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">table_view</span>
-              Rekap Excel
-            </button>
+            <button type="button" class="inline-flex items-center rounded-lg bg-warning-container text-on-warning-container hover:opacity-90 text-[10.5px] justify-center w-9 h-9 shrink-0" aria-label="Hitung Ulang Nilai" title="Hitung Ulang Nilai" data-tooltip="Hitung Ulang Nilai"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span></button>
+            <button type="button" class="inline-flex items-center rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-[10.5px] justify-center w-9 h-9 shrink-0" aria-label="Publikasikan ke Siswa" title="Publikasikan ke Siswa" data-tooltip="Publikasikan ke Siswa"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span></button>
+            <button type="button" class="inline-flex items-center rounded-lg bg-primary text-on-primary hover:bg-primary-hover text-[10.5px] justify-center w-9 h-9 shrink-0" aria-label="Rekap Excel" title="Rekap Excel" data-tooltip="Rekap Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span></button>
             <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-outline-variant bg-warning-container/40 text-on-warning-container hover:bg-warning-container/60 font-label text-[10.5px] font-medium">
               <span class="material-symbols-outlined text-[13px]" aria-hidden="true">error_outline</span>
               Daftar Remedial
@@ -321,10 +309,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-[13px]" aria-hidden="true">emoji_events</span>
               Ranking Kelas
             </button>
-            <button type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary-container/80 font-label text-[10.5px] font-semibold">
-              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">bar_chart</span>
-              Analisis Butir (.xlsx)
-            </button>
+            <button type="button" class="inline-flex items-center rounded-lg bg-primary-container text-on-primary-container hover:bg-primary-container/80 text-[10.5px] justify-center w-9 h-9 shrink-0" aria-label="Analisis Butir (.xlsx)" title="Analisis Butir (.xlsx)" data-tooltip="Analisis Butir (.xlsx)"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span></button>
           </div>
         </section>
 
@@ -437,7 +422,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">29 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">1 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">96.67</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-warning-container text-on-warning-container font-mono text-[10.5px] font-bold">1</span></td>
@@ -449,7 +434,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">29 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">1 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">96.67</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-warning-container text-on-warning-container font-mono text-[10.5px] font-bold">1</span></td>
@@ -461,7 +446,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">29 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">1 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">96.67</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-warning-container text-on-warning-container font-mono text-[10.5px] font-bold">1</span></td>
@@ -473,7 +458,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">29 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">1 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">96.67</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-warning-container text-on-warning-container font-mono text-[10.5px] font-bold">1</span></td>
@@ -485,7 +470,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">29 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">1 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">96.67</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-warning-container text-on-warning-container font-mono text-[10.5px] font-bold">1</span></td>
@@ -497,7 +482,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">29 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">1 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">96.67</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center font-mono text-on-surface-variant">7</td>
@@ -509,7 +494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">28 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">2 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">95.00</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center font-mono text-on-surface-variant">8</td>
@@ -521,7 +506,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">28 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">2 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">95.00</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low/50">
                   <td class="py-1 px-1.5 text-center font-mono text-on-surface-variant">9</td>
@@ -533,7 +518,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="py-1 px-1.5 whitespace-nowrap font-mono text-[10.5px]"><span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-semibold">28 B</span> <span class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container">2 S</span> <span class="text-on-surface-variant">0 K</span></td>
                   <td class="py-1 px-1.5 text-right font-mono font-bold text-on-primary-container">93.33</td>
                   <td class="py-1 px-1.5 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px] font-semibold">TUNTAS</span></td>
-                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-[10.5px] text-on-surface"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">description</span>Jawaban</button></td>
+                  <td class="py-1 px-1.5 text-right whitespace-nowrap"><button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-[10.5px] text-on-surface justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Jawaban" title="Jawaban" data-tooltip="Jawaban"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span></button></td>
                 </tr>
               </tbody>
             </table>
@@ -548,13 +533,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
   </script>
 
+
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
 
 </body></html>

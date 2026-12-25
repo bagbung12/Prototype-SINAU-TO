@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -280,37 +280,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <main class="flex-1 p-4 lg:p-5 max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
         <!-- Summary Charts (Status & Agama) -->
         <section aria-label="Ringkasan Data Guru" class="flex flex-col gap-gutter-md animate-fade-up">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+          <div class="flex flex-col lg:flex-row items-stretch gap-gutter-md">
             <!-- Chart 1: Jumlah Guru per Status -->
-            <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-card flex flex-col justify-between gap-3">
+            <div class="w-full lg:w-[380px] shrink-0 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-card flex flex-col justify-between gap-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex flex-col">
                   <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Jumlah Guru per Status</h2>
                   <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Distribusi status kepegawaian tenaga pendidik</p>
                 </div>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container/70 text-on-primary-container font-label text-label-sm tabular-nums">Total: 24 Guru</span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container/70 text-on-primary-container font-label text-label-sm tabular-nums shrink-0">Total: 24 Guru</span>
               </div>
-              <div class="grid grid-cols-3 gap-6 items-end pt-2 h-36 max-w-md mx-auto w-full">
-                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+              <div class="flex items-end justify-center gap-5 sm:gap-7 pt-2 h-56 my-auto w-full">
+                <div class="w-16 flex flex-col items-center gap-1.5 h-full justify-end">
                   <span class="font-mono text-[11px] font-semibold text-on-surface tabular-nums">12</span>
-                  <div class="w-full max-w-[56px] bg-primary rounded-t-md transition-all" style="height: 84%;" title="GTY: 12 guru"></div>
+                  <div class="w-12 bg-primary rounded-t-md transition-all" style="height: 84%;" title="GTY: 12 guru"></div>
                   <span class="font-label text-label-sm text-on-surface-variant">GTY</span>
                 </div>
-                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-16 flex flex-col items-center gap-1.5 h-full justify-end">
                   <span class="font-mono text-[11px] font-semibold text-on-surface tabular-nums">7</span>
-                  <div class="w-full max-w-[56px] bg-secondary rounded-t-md transition-all" style="height: 54%;" title="GTTY: 7 guru"></div>
+                  <div class="w-12 bg-secondary rounded-t-md transition-all" style="height: 54%;" title="GTTY: 7 guru"></div>
                   <span class="font-label text-label-sm text-on-surface-variant">GTTY</span>
                 </div>
-                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="w-16 flex flex-col items-center gap-1.5 h-full justify-end">
                   <span class="font-mono text-[11px] font-semibold text-on-surface tabular-nums">5</span>
-                  <div class="w-full max-w-[56px] bg-primary/70 rounded-t-md transition-all" style="height: 40%;" title="Magang: 5 guru"></div>
+                  <div class="w-12 bg-primary/70 rounded-t-md transition-all" style="height: 40%;" title="Magang: 5 guru"></div>
                   <span class="font-label text-label-sm text-on-surface-variant">Magang</span>
                 </div>
               </div>
             </div>
 
             <!-- Chart 2: Distribusi Agama -->
-            <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-card flex flex-col justify-between gap-3">
+            <div class="w-full lg:flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-card flex flex-col justify-between gap-3">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex flex-col">
                   <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Distribusi Agama</h2>
@@ -318,9 +318,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">4 Agama</span>
               </div>
-              <div class="flex items-center gap-5 pt-1">
-                <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                  <svg viewBox="0 0 36 36" class="w-28 h-28 -rotate-90" aria-label="Grafik lingkaran distribusi agama guru">
+              <div class="flex flex-col items-center justify-center gap-5 py-2 my-auto">
+                <div class="relative w-64 h-64 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90" aria-label="Grafik lingkaran distribusi agama guru">
                     <circle cx="18" cy="18" r="14" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>
                     <!-- Islam: 18/24 = 75% -> 65.97 of 87.96 circumference -->
                     <circle cx="18" cy="18" r="14" fill="none" stroke="#4A6BB5" stroke-width="5" stroke-dasharray="65.97 87.96" stroke-dashoffset="0"></circle>
@@ -332,11 +332,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <circle cx="18" cy="18" r="14" fill="none" stroke="#D97706" stroke-width="5" stroke-dasharray="3.66 87.96" stroke-dashoffset="-84.30"></circle>
                   </svg>
                   <div class="absolute inset-0 flex flex-col items-center justify-center leading-tight">
-                    <span class="font-headline font-bold text-title-md text-on-surface tabular-nums">24</span>
-                    <span class="font-body text-[10px] text-on-surface-variant">Guru</span>
+                    <span class="font-headline font-bold text-headline-md text-on-surface tabular-nums">24</span>
+                    <span class="font-body text-label-sm text-on-surface-variant">Guru</span>
                   </div>
                 </div>
-                <div class="flex-1 grid grid-cols-1 gap-1.5 text-label-sm">
+                <div class="w-full grid grid-cols-2 gap-x-5 gap-y-2 pt-1 text-label-sm">
                   <div class="flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 text-on-surface font-body"><span class="w-2.5 h-2.5 rounded-full bg-deep-blue"></span>Islam</span>
                     <span class="font-mono text-[11.5px] text-on-surface-variant tabular-nums">18 (75%)</span>
@@ -359,22 +359,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">download</span>
-              <span data-design-text-token="label-sm">Download Template Excel</span>
-            </button>
-            <a href="../import_data_guru_excel/code.html" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-primary/30 bg-primary-container/60 text-on-primary-container hover:bg-primary-container font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">upload</span>
-              <span data-design-text-token="label-sm">Import Excel</span>
-            </a>
-            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_guru_pengawas_baru/code.html" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span>
-              <span data-design-text-token="label-sm">Tambah Data Guru</span>
-            </a>
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px] text-on-success-container" aria-hidden="true">table_view</span>
-              <span data-design-text-token="label-sm">Export Excel</span>
-            </button>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Download Template Excel" title="Download Template Excel" data-tooltip="Download Template Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span></button>
+            <a href="../import_data_guru_excel/code.html" class="inline-flex items-center h-9 rounded-md border border-primary/30 bg-primary-container/60 text-on-primary-container hover:bg-primary-container shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Import Excel" title="Import Excel" data-tooltip="Import Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span></a>
+            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_guru_pengawas_baru/code.html" class="inline-flex items-center justify-center h-9 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 w-9 rounded-lg shrink-0" aria-label="Tambah Data Guru" title="Tambah Data Guru" data-tooltip="Tambah Data Guru"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Export Excel" title="Export Excel" data-tooltip="Export Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span></button>
           </div>
         </section>
 
@@ -412,8 +400,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -436,8 +424,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -460,8 +448,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -484,8 +472,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -508,8 +496,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -535,8 +523,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -562,8 +550,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -589,8 +577,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openTeacherModal()" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openTeacherModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -607,7 +595,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div role="dialog" aria-modal="true" aria-labelledby="t-modal-title" class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between">
         <h2 id="t-modal-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Tambah Data Guru</h2>
-        <button type="button" onclick="closeTeacherModal()" aria-label="Tutup" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low">
+        <button type="button" onclick="closeTeacherModal()" aria-label="Tutup" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low" data-tooltip="Tutup" title="Tutup">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </button>
       </div>
@@ -671,15 +659,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
     function openTeacherModal() { document.getElementById('teacher-modal').removeAttribute('hidden'); }
     function closeTeacherModal() { document.getElementById('teacher-modal').setAttribute('hidden', ''); }
   </script>
 
+
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
 
 </body></html>

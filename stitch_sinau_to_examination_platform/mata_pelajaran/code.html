@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -278,16 +278,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
-        <!-- Page Heading & Action Button -->
-        <section aria-label="Aksi Mata Pelajaran" class="flex items-center justify-end gap-gutter-md animate-fade-up">
-          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_mata_pelajaran_baru/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 shrink-0">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-            <span data-design-text-token="label-sm">Tambah Mata Pelajaran</span>
-          </a>
+        <!-- Summary Stat Cards -->
+        <section aria-label="Ringkasan Mata Pelajaran" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md animate-fade-up">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-5 shadow-card flex flex-col gap-1.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">JUMLAH MATA PELAJARAN</span>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline font-bold text-headline-lg text-on-surface tabular-nums">108</span>
+              <span class="font-body text-body-md text-on-surface-variant">Mapel</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-5 shadow-card flex flex-col gap-1.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">JUMLAH GURU PENGAMPU</span>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline font-bold text-headline-lg text-on-surface tabular-nums">28</span>
+              <span class="font-body text-body-md text-on-surface-variant">guru</span>
+            </div>
+          </div>
         </section>
 
-        <!-- Subjects Table -->
-        <section aria-label="Tabel Mata Pelajaran" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-card animate-fade-up-delay-1">
+        <div class="flex flex-col gap-3 animate-fade-up-delay-1">
+          <!-- Action Button -->
+          <section aria-label="Aksi Mata Pelajaran" class="flex items-center justify-end gap-gutter-md">
+            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_mata_pelajaran_baru/code.html" class="inline-flex items-center justify-center h-10 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 shrink-0 w-9 h-9 rounded-lg" aria-label="Tambah Mata Pelajaran" title="Tambah Mata Pelajaran" data-tooltip="Tambah Mata Pelajaran"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
+          </section>
+
+          <!-- Subjects Table -->
+          <section aria-label="Tabel Mata Pelajaran" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-card">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -331,8 +347,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openMapelModal(this)" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -358,8 +375,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openMapelModal(this)" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -385,8 +403,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openMapelModal(this)" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -412,8 +431,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openMapelModal(this)" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -439,8 +459,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openMapelModal(this)" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -472,8 +493,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openMapelModal(this)" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -499,8 +521,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-3">
-                      <button type="button" onclick="openMapelModal(this)" class="font-label text-label-sm text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-label-sm text-on-error-container hover:underline">Hapus</button>
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -508,111 +531,47 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </table>
           </div>
         </section>
+        </div>
       </main>
     </div>
   </div>
 
-  <!-- Edit Mapel Modal (matches Tambah Mata Pelajaran layout) -->
-  <div id="mapel-modal" class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-md" hidden role="dialog" aria-modal="true" aria-labelledby="mapel-modal-title">
-    <form onsubmit="saveMapel(event)" class="bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-float max-w-md w-full p-6 flex flex-col gap-4">
-      <div class="flex items-center justify-between gap-3">
-        <h2 id="mapel-modal-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Edit Mata Pelajaran</h2>
-        <button type="button" onclick="closeMapelModal()" aria-label="Tutup" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+  <!-- Add / Edit Mapel Modal -->
+  <div id="mapel-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/50" hidden role="dialog" aria-modal="true" aria-labelledby="mapel-modal-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-modal w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+        <h3 id="mapel-modal-title" class="font-headline text-title-lg text-on-surface">Tambah Mata Pelajaran</h3>
+        <button type="button" onclick="closeMapelModal()" class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low" aria-label="Tutup" data-tooltip="Tutup" title="Tutup">
+          <span class="material-symbols-outlined text-[20px]">close</span>
         </button>
       </div>
-
-      <div class="flex flex-col gap-3.5">
-        <label class="flex flex-col gap-1.5">
-          <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Kode Mapel</span>
-          <input id="m-kode" type="text" placeholder="CONTOH: MTK, IPA, BIN" class="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-primary">
-        </label>
-
-        <label class="flex flex-col gap-1.5">
-          <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Nama Mata Pelajaran</span>
-          <input id="m-nama" type="text" placeholder="Contoh: Matematika" class="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-primary">
-        </label>
-
-        <div class="flex flex-col gap-1.5">
-          <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Gambar Sampul Mata Pelajaran (Opsional)</span>
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-lg border border-dashed border-outline-variant bg-surface-container-low flex items-center justify-center text-on-surface-variant shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">image</span>
-            </div>
-            <div class="flex flex-col gap-1 flex-1 min-w-0">
-              <label class="inline-flex items-center gap-2 cursor-pointer">
-                <span class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">Pilih File</span>
-                <span id="mapel-cover-name" class="font-body text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Tidak ada file yang dipilih</span>
-                <input id="m-cover" type="file" accept=".jpg,.jpeg,.png,.webp,.svg" class="sr-only" onchange="document.getElementById('mapel-cover-name').textContent = this.files &amp;&amp; this.files[0] ? this.files[0].name : 'Tidak ada file yang dipilih'">
-              </label>
-              <span class="font-body text-[11px] text-on-surface-variant leading-snug">Format: JPG, PNG, WEBP, SVG (Maks. 2MB). Jika dikosongkan, sistem memakai gambar bawaan.</span>
-            </div>
+      <form onsubmit="saveMapel(event)" class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="m-kode" class="font-label text-label-md text-on-surface">Kode Mapel</label>
+            <input id="m-kode" type="text" required placeholder="MAT" class="rounded-md border border-outline bg-surface-container-lowest px-3 py-2 font-mono text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
+          <div class="col-span-2 flex flex-col gap-1">
+            <label for="m-nama" class="font-label text-label-md text-on-surface">Nama Mata Pelajaran</label>
+            <input id="m-nama" type="text" required placeholder="Matematika" class="rounded-md border border-outline bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
           </div>
         </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="m-kktp" class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">KKTP (Batas Nilai Tuntas)</label>
-          <input id="m-kktp" type="text" value="80,00" class="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-primary">
-          <span class="font-body text-[11px] text-on-surface-variant">Standar SMP Labschool UNY: 80.00</span>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Guru Pengampu</span>
-          <div id="m-guru-list" class="rounded-lg border border-outline-variant bg-surface-container-lowest p-2.5 max-h-36 overflow-y-auto flex flex-col gap-2">
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Sofyan Dwi Nugroho, M.Pd., Gr." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Sofyan Dwi Nugroho, M.Pd., Gr.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Gita Ayu Pradira, M.Pd., Gr." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Gita Ayu Pradira, M.Pd., Gr.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Sayang Ayu Setiani, M.Pd." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Sayang Ayu Setiani, M.Pd.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Nadiya Lathifah Hani, M.Pd., Gr." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nadiya Lathifah Hani, M.Pd., Gr.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Esi Enaeraes Emaera, M.Pd." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Esi Enaeraes Emaera, M.Pd.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Fadhila Yudhi H, S.Pd., Gr." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Fadhila Yudhi H, S.Pd., Gr.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Fina Fitri Nurjannah, M.Pd., Gr." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Fina Fitri Nurjannah, M.Pd., Gr.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Mustofa Yulian Said, S.Pd." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Mustofa Yulian Said, S.Pd.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Puspita M. A. Dewantari, M.Pd." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Puspita M. A. Dewantari, M.Pd.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Nur Alsa Wulan Safitri, S.Pd." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Nur Alsa Wulan Safitri, S.Pd.</span>
-            </label>
-            <label class="flex items-center gap-2.5 cursor-pointer">
-              <input type="checkbox" value="Amarudin Annas, M.Pd., Gr." class="rounded border-outline text-primary focus:ring-primary">
-              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Amarudin Annas, M.Pd., Gr.</span>
-            </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="m-kktp" class="font-label text-label-md text-on-surface">Batas KKTP</label>
+            <input id="m-kktp" type="number" value="80" required class="rounded-md border border-outline bg-surface-container-lowest px-3 py-2 font-mono text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
           </div>
-          <span class="font-body text-[11px] text-on-surface-variant">Bisa memilih lebih dari 1 guru pengampu.</span>
+          <div class="flex flex-col gap-1">
+            <label for="m-guru" class="font-label text-label-md text-on-surface">Guru Pengampu</label>
+            <input id="m-guru" type="text" placeholder="Nama Guru" class="rounded-md border border-outline bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
         </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button type="button" onclick="closeMapelModal()" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Batal</button>
-        <button type="submit" class="px-5 py-2 rounded-lg bg-royal-blue text-on-primary font-label text-label-md hover:bg-primary-hover shadow-xs transition-colors duration-state-change">Simpan Mapel</button>
-      </div>
-    </form>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMapelModal()" class="h-10 px-4 rounded-md border border-outline bg-surface-container-lowest font-label text-label-md text-on-surface hover:bg-surface-container-low">Batal</button>
+          <button type="submit" class="h-10 px-5 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Simpan Mapel</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -620,39 +579,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
-    function openMapelModal(btn) {
-      var modal = document.getElementById('mapel-modal');
-      var kodeInput = document.getElementById('m-kode');
-      var namaInput = document.getElementById('m-nama');
-      var kktpInput = document.getElementById('m-kktp');
-      var guruChecks = document.querySelectorAll('#m-guru-list input[type="checkbox"]');
-      guruChecks.forEach(function (cb) { cb.checked = false; });
-
-      if (btn) {
-        var row = btn.closest('tr');
-        if (row) {
-          var tds = row.querySelectorAll('td');
-          if (tds[0]) kodeInput.value = tds[0].textContent.trim();
-          if (tds[1]) {
-            var namaEl = tds[1].querySelector('.font-headline');
-            namaInput.value = namaEl ? namaEl.textContent.trim() : '';
-          }
-          if (tds[2]) kktpInput.value = tds[2].textContent.trim() + ',00';
-          if (tds[3]) {
-            var guruText = tds[3].textContent;
-            guruChecks.forEach(function (cb) {
-              if (guruText.indexOf(cb.value) !== -1) cb.checked = true;
-            });
-          }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
         }
-      }
-      modal.hidden = false;
+      } catch (e) {}
+    })();
+    function openMapelModal() {
+      document.getElementById('mapel-modal').hidden = false;
     }
     function closeMapelModal() {
       document.getElementById('mapel-modal').hidden = true;
@@ -664,4 +607,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-<div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
+<div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div>
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
+
+</body></html>

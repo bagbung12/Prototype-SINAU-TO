@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -282,106 +282,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Page Heading & Action Buttons -->
         <section aria-label="Aksi Data Siswa" class="flex flex-col gap-gutter-md animate-fade-up">
           <div class="flex flex-col gap-1">
-            <a href="../data_rombel/code.html" class="inline-flex w-fit items-center gap-1.5 font-label text-label-sm text-on-primary-container hover:text-primary hover:underline mb-1" data-design-text-token="label-sm">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
-              <span>Kembali ke Data Rombel</span>
-            </a>
-          </div>
-
-          <!-- Summary Cards (Calon Siswa & Agama) -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
-            <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-card flex flex-col justify-between gap-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex flex-col">
-                  <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Ringkasan Calon Siswa (Try Out)</h2>
-                  <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pendaftar try out tanpa kelas rombel dan NIS sekolah</p>
-                </div>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container/70 text-on-primary-container font-label text-label-sm tabular-nums">Total: 42 Calon Siswa</span>
-              </div>
-              <div class="grid grid-cols-3 gap-3 pt-1">
-                <div class="rounded-lg bg-surface-container-low/70 border border-outline-variant p-3 flex flex-col gap-1">
-                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Terdaftar Try Out</span>
-                  <span class="font-headline font-bold text-headline-sm text-on-surface tabular-nums">42</span>
-                  <span class="font-body text-[11px] text-on-surface-variant">Gelombang 1</span>
-                </div>
-                <div class="rounded-lg bg-success-container/60 border border-success/25 p-3 flex flex-col gap-1">
-                  <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Akun Aktif</span>
-                  <span class="font-headline font-bold text-headline-sm text-on-success-container tabular-nums">40</span>
-                  <span class="font-body text-[11px] text-on-success-container/80">Siap ikut ujian</span>
-                </div>
-                <div class="rounded-lg bg-warning-container/70 border border-warning/25 p-3 flex flex-col gap-1">
-                  <span class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">NISN Terisi</span>
-                  <span class="font-headline font-bold text-headline-sm text-on-warning-container tabular-nums">38</span>
-                  <span class="font-body text-[11px] text-on-warning-container/80">4 opsional kosong</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-card flex flex-col justify-between gap-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex flex-col">
-                  <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Distribusi Agama</h2>
-                  <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Komposisi agama calon siswa</p>
-                </div>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">4 Agama</span>
-              </div>
-              <div class="flex items-center gap-5 pt-1">
-                <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                  <svg viewBox="0 0 36 36" class="w-28 h-28 -rotate-90" aria-label="Grafik lingkaran distribusi agama calon siswa">
-                    <circle cx="18" cy="18" r="14" fill="none" stroke="#E2E8F0" stroke-width="5"></circle>
-                    <circle cx="18" cy="18" r="14" fill="none" stroke="#4A6BB5" stroke-width="5" stroke-dasharray="71.2 87.96" stroke-dashoffset="0"></circle>
-                    <circle cx="18" cy="18" r="14" fill="none" stroke="#5F62A8" stroke-width="5" stroke-dasharray="8.4 87.96" stroke-dashoffset="-71.2"></circle>
-                    <circle cx="18" cy="18" r="14" fill="none" stroke="#2E8B57" stroke-width="5" stroke-dasharray="6.3 87.96" stroke-dashoffset="-79.6"></circle>
-                    <circle cx="18" cy="18" r="14" fill="none" stroke="#B87324" stroke-width="5" stroke-dasharray="2.1 87.96" stroke-dashoffset="-85.9"></circle>
-                  </svg>
-                  <div class="absolute inset-0 flex flex-col items-center justify-center leading-tight">
-                    <span class="font-headline font-bold text-title-md text-on-surface tabular-nums">42</span>
-                    <span class="font-body text-[10px] text-on-surface-variant">Calon</span>
-                  </div>
-                </div>
-                <div class="flex-1 grid grid-cols-1 gap-1.5 text-label-sm">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-on-surface font-body"><span class="w-2.5 h-2.5 rounded-full bg-deep-blue"></span>Islam</span>
-                    <span class="font-mono text-[11.5px] text-on-surface-variant tabular-nums">34 (81%)</span>
-                  </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-on-surface font-body"><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>Kristen</span>
-                    <span class="font-mono text-[11.5px] text-on-surface-variant tabular-nums">4 (10%)</span>
-                  </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-on-surface font-body"><span class="w-2.5 h-2.5 rounded-full bg-success"></span>Katolik</span>
-                    <span class="font-mono text-[11.5px] text-on-surface-variant tabular-nums">3 (7%)</span>
-                  </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 text-on-surface font-body"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span>Hindu</span>
-                    <span class="font-mono text-[11.5px] text-on-surface-variant tabular-nums">1 (2%)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <a href="../data_rombel_calon_siswa/code.html" class="inline-flex w-fit items-center text-on-primary-container hover:text-primary hover:underline mb-1 justify-center w-9 h-9 rounded-lg shrink-0" data-design-text-token="label-sm" aria-label="Kembali ke Data Rombel Calon Siswa" title="Kembali ke Data Rombel Calon Siswa" data-tooltip="Kembali ke Data Rombel Calon Siswa"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></a>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px] text-primary" aria-hidden="true">download</span>
-              <span data-design-text-token="label-sm">Download Template Excel</span>
-            </button>
-            <button onclick="window.location.href='../import_data_siswa_massal/code.html'" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-primary/30 bg-primary-container/60 text-on-primary-container hover:bg-primary-container font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">upload</span>
-              <span data-design-text-token="label-sm">Import Excel</span>
-            </button>
-            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span>
-              <span data-design-text-token="label-sm">Tambah Calon Siswa</span>
-            </button>
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px] text-on-success-container" aria-hidden="true">table_view</span>
-              <span data-design-text-token="label-sm">Export Excel</span>
-            </button>
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-error/30 bg-error-container/60 text-on-error-container hover:bg-error-container font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">delete</span>
-              <span data-design-text-token="label-sm">Hapus Semua Data Siswa</span>
-            </button>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Download Template Excel" title="Download Template Excel" data-tooltip="Download Template Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span></button>
+            <a href="../import_data_calon_siswa_massal/code.html" class="inline-flex items-center h-9 rounded-md border border-primary/30 bg-primary-container/60 text-on-primary-container hover:bg-primary-container shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Import Excel Calon Siswa" title="Import Excel Calon Siswa" data-tooltip="Import Excel Calon Siswa"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span></a>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center h-9 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 w-9 rounded-lg shrink-0" aria-label="Tambah Calon Siswa" title="Tambah Calon Siswa" data-tooltip="Tambah Calon Siswa"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></button>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Export Excel" title="Export Excel" data-tooltip="Export Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span></button>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-error/30 bg-error-container/60 text-on-error-container hover:bg-error-container shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Hapus Semua Data Siswa" title="Hapus Semua Data Siswa" data-tooltip="Hapus Semua Data Siswa"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
           </div>
         </section>
 
@@ -398,10 +307,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span>Calon Siswa</span>
               </a>
             </div>
-            <button id="btn-delete-selected" type="button" onclick="deleteSelectedParticipants()" disabled class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-error/30 bg-error-container text-on-error-container hover:bg-error hover:text-on-error disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-error-container disabled:hover:text-on-error-container font-label text-label-sm shadow-xs transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">delete</span>
-              <span>Hapus Terpilih (<span id="selected-count">0</span>)</span>
-            </button>
+            <button id="btn-delete-selected" type="button" onclick="deleteSelectedParticipants()" disabled class="inline-flex items-center h-9 rounded-md border border-error/30 bg-error-container text-on-error-container hover:bg-error hover:text-on-error disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-error-container disabled:hover:text-on-error-container shadow-xs transition-colors duration-state-change justify-center w-9 rounded-lg shrink-0" aria-label="Hapus Terpilih ( 0 )" title="Hapus Terpilih ( 0 )" data-tooltip="Hapus Terpilih ( 0 )"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
           </div>
 
           <div class="relative w-full lg:w-80">
@@ -453,8 +359,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-2 pr-4 py-2.5 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openParticipantModal()" class="font-label text-[11.5px] text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-[11.5px] text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -480,8 +386,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-2 pr-4 py-2.5 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openParticipantModal()" class="font-label text-[11.5px] text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-[11.5px] text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -507,8 +413,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-2 pr-4 py-2.5 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openParticipantModal()" class="font-label text-[11.5px] text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-[11.5px] text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -534,8 +440,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-2 pr-4 py-2.5 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openParticipantModal()" class="font-label text-[11.5px] text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-[11.5px] text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -561,8 +467,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-2 pr-4 py-2.5 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openParticipantModal()" class="font-label text-[11.5px] text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-[11.5px] text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -588,8 +494,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="pl-2 pr-4 py-2.5 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-2">
-                      <button type="button" onclick="openParticipantModal()" class="font-label text-[11.5px] text-primary hover:underline">Edit</button>
-                      <button type="button" class="font-label text-[11.5px] text-on-error-container hover:underline">Hapus</button>
+                      <button type="button" onclick="openParticipantModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
@@ -606,7 +512,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div role="dialog" aria-modal="true" aria-labelledby="p-modal-title" class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-float max-w-lg w-full p-gutter-lg flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between">
         <h2 id="p-modal-title" class="font-headline text-title-lg font-bold text-on-surface" data-design-text-token="title-lg">Tambah Peserta Ujian Baru</h2>
-        <button type="button" onclick="closeParticipantModal()" aria-label="Tutup" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+        <button type="button" onclick="closeParticipantModal()" aria-label="Tutup" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change" data-tooltip="Tutup" title="Tutup">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </button>
       </div>
@@ -702,12 +608,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
     function filterParticipants() {
       var rombelEl = document.getElementById('p-rombel'); var rombel = rombelEl ? rombelEl.value : 'all';
       var q = (document.getElementById('p-search') ? document.getElementById('p-search').value : '').trim().toLowerCase();
@@ -799,5 +714,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function closeParticipantModal() { document.getElementById('participant-modal').setAttribute('hidden', ''); }
   </script>
 
+
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
 
 </body></html>

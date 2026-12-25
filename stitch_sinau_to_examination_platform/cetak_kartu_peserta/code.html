@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -280,14 +280,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
         <!-- Page Heading & Action Buttons -->
         <section aria-label="Header Cetak Kartu" class="flex flex-wrap items-center justify-end gap-2.5 animate-fade-up">
-          <a id="btn-print-selected" href="../pratinjau_cetak_kartu_peserta/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md border border-primary/40 bg-primary-container/50 text-on-primary-container font-label text-label-sm hover:bg-primary-container transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_box</span>
-            <span id="btn-print-selected-label" data-design-text-token="label-sm">Cetak Terpilih (0)</span>
-          </a>
-          <a href="../pratinjau_cetak_kartu_peserta/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
-            <span data-design-text-token="label-sm">Cetak Halaman Ini</span>
-          </a>
+          <a id="btn-print-selected" href="../pratinjau_cetak_kartu_peserta/code.html" class="inline-flex items-center justify-center h-10 rounded-md border border-primary/40 bg-primary-container/50 text-on-primary-container hover:bg-primary-container transition-colors duration-state-change w-9 h-9 rounded-lg shrink-0" aria-label="Cetak Terpilih (0)" title="Cetak Terpilih (0)" data-tooltip="Cetak Terpilih (0)"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_box</span></a>
+          <a href="../pratinjau_cetak_kartu_peserta/code.html" class="inline-flex items-center justify-center h-10 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 h-9 rounded-lg shrink-0" aria-label="Cetak Halaman Ini" title="Cetak Halaman Ini" data-tooltip="Cetak Halaman Ini"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span></a>
           <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../pratinjau_pdf_kartu_peserta/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
             <span data-design-text-token="label-sm">Unduh PDF Semua (108 Siswa)</span>
@@ -333,10 +327,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-[11.5px] text-on-surface-variant">Tahun Ajaran 2026/2027</span>
                 </div>
               </div>
-              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface font-label text-[12px] transition-colors duration-state-change shrink-0">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">print</span>
-                <span>Cetak</span>
-              </button>
+              <button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface text-[12px] transition-colors duration-state-change shrink-0 justify-center w-9 h-9 rounded-lg" aria-label="Cetak" title="Cetak" data-tooltip="Cetak"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span></button>
             </div>
 
             <div class="flex flex-col gap-2 text-[12.5px]">
@@ -386,10 +377,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-[11.5px] text-on-surface-variant">Tahun Ajaran 2026/2027</span>
                 </div>
               </div>
-              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface font-label text-[12px] transition-colors duration-state-change shrink-0">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">print</span>
-                <span>Cetak</span>
-              </button>
+              <button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface text-[12px] transition-colors duration-state-change shrink-0 justify-center w-9 h-9 rounded-lg" aria-label="Cetak" title="Cetak" data-tooltip="Cetak"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span></button>
             </div>
 
             <div class="flex flex-col gap-2 text-[12.5px]">
@@ -439,10 +427,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-[11.5px] text-on-surface-variant">Tahun Ajaran 2026/2027</span>
                 </div>
               </div>
-              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface font-label text-[12px] transition-colors duration-state-change shrink-0">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">print</span>
-                <span>Cetak</span>
-              </button>
+              <button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface text-[12px] transition-colors duration-state-change shrink-0 justify-center w-9 h-9 rounded-lg" aria-label="Cetak" title="Cetak" data-tooltip="Cetak"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span></button>
             </div>
 
             <div class="flex flex-col gap-2 text-[12.5px]">
@@ -492,10 +477,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-[11.5px] text-on-surface-variant">Tahun Ajaran 2026/2027</span>
                 </div>
               </div>
-              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface font-label text-[12px] transition-colors duration-state-change shrink-0">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">print</span>
-                <span>Cetak</span>
-              </button>
+              <button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface text-[12px] transition-colors duration-state-change shrink-0 justify-center w-9 h-9 rounded-lg" aria-label="Cetak" title="Cetak" data-tooltip="Cetak"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span></button>
             </div>
 
             <div class="flex flex-col gap-2 text-[12.5px]">
@@ -545,10 +527,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-[11.5px] text-on-surface-variant">Tahun Ajaran 2026/2027</span>
                 </div>
               </div>
-              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface font-label text-[12px] transition-colors duration-state-change shrink-0">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">print</span>
-                <span>Cetak</span>
-              </button>
+              <button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface text-[12px] transition-colors duration-state-change shrink-0 justify-center w-9 h-9 rounded-lg" aria-label="Cetak" title="Cetak" data-tooltip="Cetak"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span></button>
             </div>
 
             <div class="flex flex-col gap-2 text-[12.5px]">
@@ -598,10 +577,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-[11.5px] text-on-surface-variant">Tahun Ajaran 2026/2027</span>
                 </div>
               </div>
-              <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface font-label text-[12px] transition-colors duration-state-change shrink-0">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">print</span>
-                <span>Cetak</span>
-              </button>
+              <button type="button" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/50 text-on-surface text-[12px] transition-colors duration-state-change shrink-0 justify-center w-9 h-9 rounded-lg" aria-label="Cetak" title="Cetak" data-tooltip="Cetak"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span></button>
             </div>
 
             <div class="flex flex-col gap-2 text-[12.5px]">
@@ -646,12 +622,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
 
     function filterCards() {
       const kelas = document.getElementById('card-class-filter').value;
@@ -687,5 +672,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </script>
 
+
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
 
 </body></html>

@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -262,6 +262,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Dashboard Administrator</h1>
         </div>
         <div class="flex items-center gap-3 shrink-0">
+          
           <div class="flex items-center gap-2 pl-1">
             <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md shrink-0">
               SR
@@ -294,9 +295,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 Rabu, 23 Des 2026 • 108 siswa aktif dan 1 sesi ujian sedang berlangsung hari ini.
               </p>
             </div>
-            <a href="../monitoring_soal_pengawas/code.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-surface-container-lowest text-primary font-label text-label-md shadow-card hover:bg-surface-container-low hover:-translate-y-px active:scale-[0.98] transition-all duration-state-change shrink-0">
-              <span data-design-text-token="label-md">Pantau Ujian</span>
-            </a>
+            <a href="../monitoring_soal_pengawas/code.html" class="inline-flex items-center justify-center rounded-xl bg-surface-container-lowest text-primary shadow-card hover:bg-surface-container-low hover:-translate-y-px active:scale-[0.98] transition-all duration-state-change shrink-0 w-9 h-9 rounded-lg" aria-label="Pantau Ujian" title="Pantau Ujian" data-tooltip="Pantau Ujian"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span></a>
           </div>
         </section>
 
@@ -314,10 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Siswa Aktif</span>
                 </div>
               </div>
-              <a href="../data_peserta/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
-                <span>Kelola Siswa</span>
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-              </a>
+              <a href="../data_peserta/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Kelola Siswa" title="Kelola Siswa" data-tooltip="Kelola Siswa"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </article>
 
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3 animate-fade-up-delay-1">
@@ -328,10 +324,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Siap Ditugaskan</span>
                 </div>
               </div>
-              <a href="../data_guru/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
-                <span>Kelola Guru</span>
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-              </a>
+              <a href="../data_guru/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Kelola Guru" title="Kelola Guru" data-tooltip="Kelola Guru"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </article>
 
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3 animate-fade-up-delay-1">
@@ -342,10 +335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Rombel Aktif</span>
                 </div>
               </div>
-              <a href="../data_rombel/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
-                <span>Kelola Kelas</span>
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-              </a>
+              <a href="../data_rombel/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Kelola Kelas" title="Kelola Kelas" data-tooltip="Kelola Kelas"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </article>
 
             <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3 animate-fade-up-delay-2">
@@ -356,10 +346,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">KKTP ≥ 80.00</span>
                 </div>
               </div>
-              <a href="../mata_pelajaran/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
-                <span>Kelola Mapel</span>
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-              </a>
+              <a href="../mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Kelola Mapel" title="Kelola Mapel" data-tooltip="Kelola Mapel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </article>
           </div>
         </section>
@@ -373,8 +360,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span>1 Ujian Sedang Berlangsung</span>
             </a>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between gap-3">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between gap-3">
               <div class="flex flex-col gap-2">
                 <span class="inline-flex w-fit items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ujian Berlangsung</span>
                 <div class="flex items-baseline gap-1.5">
@@ -383,12 +370,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <p class="font-body text-body-sm text-on-surface-variant">Susulan IPA - Tasya • 12:00 - 13:30 WIB</p>
               </div>
-              <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
-                <span class="font-mono text-label-sm text-on-surface-variant">Token: EIT9UG</span>
-                <a href="../monitoring_soal_pengawas/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-on-success-container hover:underline" data-design-text-token="label-sm">
-                  <span>Live Monitor</span>
-                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-                </a>
+              <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
+                <a href="../monitoring_soal_pengawas/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Live Monitor" title="Live Monitor" data-tooltip="Live Monitor"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
               </div>
             </article>
 
@@ -399,14 +382,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Status Sesi &amp; Kehadiran Peserta</h3>
                   <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ringkasan penyelesaian ujian dan status koneksi peserta</p>
                 </div>
-                <a href="../hasil_analitik/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline shrink-0" data-design-text-token="label-sm">
-                  <span>Rekap Nilai</span>
-                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-                </a>
+                <a href="../hasil_analitik/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Rekap Nilai" title="Rekap Nilai" data-tooltip="Rekap Nilai"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
               </div>
 
-              <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-1">
-                <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+              <div class="flex flex-col items-center justify-center gap-6 py-2 my-auto">
+                <div class="relative w-60 h-60 shrink-0 flex items-center justify-center">
                   <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" role="img" aria-label="Diagram donat status CBT: Ujian Selesai 79, Peserta Online 0, Peserta Offline 29, Siswa Terkendala 0">
                     <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" class="stroke-surface-container"></circle>
                     <!-- Ujian Selesai: 79/108 (266.57 of 364.42) -->
@@ -415,12 +395,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="97.85 364.42" stroke-dashoffset="-266.57" stroke-linecap="butt" class="stroke-outline"></circle>
                   </svg>
                   <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">79</span>
-                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Selesai</span>
+                    <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">79</span>
+                    <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Selesai</span>
                   </div>
                 </div>
 
-                <div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
@@ -452,8 +432,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
 
-              <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
-                <span class="font-body text-body-sm text-on-surface-variant">Autosave &amp; heartbeat aktif</span>
+              <div class="pt-2 border-t border-outline-variant flex items-center justify-end">
                 <span class="font-label text-label-sm text-on-surface-variant tabular-nums">0 kendala jaringan</span>
               </div>
             </article>
@@ -469,10 +448,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h2 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">Rata-rata Nilai per Mata Pelajaran</h2>
                 <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Capaian nilai rata-rata terhadap KKTP 80.00</p>
               </div>
-              <a href="../hasil_analitik/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline shrink-0" data-design-text-token="label-sm">
-                <span>Lihat Rekap</span>
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-              </a>
+              <a href="../hasil_analitik/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Lihat Rekap" title="Lihat Rekap" data-tooltip="Lihat Rekap"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </div>
 
             <!-- Bar Chart Canvas -->
@@ -544,8 +520,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Akumulasi status kelulusan dari 108 siswa aktif</p>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
-              <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+            <div class="flex flex-col items-center justify-center gap-6 py-2 my-auto">
+              <div class="relative w-60 h-60 shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" aria-hidden="true">
                   <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" class="stroke-surface-container"></circle>
                   <!-- Tuntas 78% (284.25 of 364.42) -->
@@ -556,12 +532,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="25.51 364.42" stroke-dashoffset="-338.91" stroke-linecap="butt" class="stroke-outline"></circle>
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">78%</span>
-                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tuntas</span>
+                  <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">78%</span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tuntas</span>
                 </div>
               </div>
 
-              <div class="flex-1 w-full flex flex-col gap-3">
+              <div class="w-full flex flex-col gap-2.5 pt-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
@@ -602,14 +578,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Distribusi Rombel</h2>
                 <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sebaran 108 siswa aktif pada 5 rombongan belajar</p>
               </div>
-              <a href="../data_rombel/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline shrink-0" data-design-text-token="label-sm">
-                <span>Semua</span>
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-              </a>
+              <a href="../data_rombel/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Lihat Semua" title="Lihat Semua" data-tooltip="Lihat Semua"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-4 my-auto">
-              <div class="relative w-44 h-44 shrink-0 flex items-center justify-center">
+            <div class="flex flex-col items-center justify-center gap-6 py-2 my-auto">
+              <div class="relative w-72 h-72 shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" role="img" aria-label="Diagram donat distribusi rombel: VII A 22 siswa, VII B 18 siswa, VIII A 22 siswa, VIII B 24 siswa, IX A 22 siswa">
                   <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" class="stroke-surface-container"></circle>
                   <!-- VII A: 22/108 (74.23 of 364.42) -->
@@ -624,12 +597,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <circle cx="80" cy="80" r="58" fill="none" stroke-width="18" stroke-dasharray="74.24 364.42" stroke-dashoffset="-290.18" stroke-linecap="butt" class="stroke-warning"></circle>
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">108</span>
-                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Siswa</span>
+                  <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">108</span>
+                  <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Siswa</span>
                 </div>
               </div>
 
-              <div class="flex-1 w-full flex flex-col gap-3">
+              <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
@@ -684,18 +657,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex items-center gap-2">
                   <div class="inline-flex items-center gap-1 rounded border border-outline-variant bg-surface-container-low/60 px-1.5 py-0.5">
-                    <button type="button" onclick="shiftCalendarMonth(-1)" aria-label="Bulan sebelumnya" class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors">
+                    <button type="button" onclick="shiftCalendarMonth(-1)" aria-label="Bulan sebelumnya" class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors" data-tooltip="Sebelumnya" title="Sebelumnya">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
                     </button>
                     <span id="cal-month-label" class="font-label text-label-sm text-on-surface px-1.5 min-w-[108px] text-center">Desember 2026</span>
-                    <button type="button" onclick="shiftCalendarMonth(1)" aria-label="Bulan berikutnya" class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors">
+                    <button type="button" onclick="shiftCalendarMonth(1)" aria-label="Bulan berikutnya" class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest transition-colors" data-tooltip="Berikutnya" title="Berikutnya">
                       <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
                     </button>
                   </div>
-                  <a href="../manajemen_jadwal_ujian/code.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">
-                    <span>Kelola Jadwal</span>
-                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
-                  </a>
+                  <a href="../manajemen_jadwal_ujian/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary-container/50 transition-colors duration-state-change" data-design-text-token="label-sm" aria-label="Kelola Jadwal" title="Kelola Jadwal" data-tooltip="Kelola Jadwal"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
                 </div>
               </div>
 
@@ -724,9 +694,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <span id="cal-event-token" class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-mono text-label-md">EIT9UG</span>
-                  <a href="../detail_token_jadwal_ujian/code.html" class="px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change">
-                    Detail
-                  </a>
+                  <a href="../detail_token_jadwal_ujian/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                 </div>
               </div>
             </div>
@@ -772,12 +740,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
 
     var calState = { year: 2026, month: 11, selected: '2026-12-08' };
     var calEvents = {
@@ -916,4 +893,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-<div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>
+<div data-snapdom-internal id="snapdom-sandbox" data-snapdom-sandbox="true" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div>
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
+
+</body></html>

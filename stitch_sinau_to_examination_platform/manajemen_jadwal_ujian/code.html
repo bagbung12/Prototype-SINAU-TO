@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
@@ -281,14 +281,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Page Heading & Controls -->
         <section aria-label="Header Manajemen Jadwal Ujian" class="flex items-center justify-end animate-fade-up">
           <div class="inline-flex items-center rounded-lg border border-outline-variant bg-surface-container-lowest p-1 shadow-xs">
-            <button id="btn-weekly" type="button" onclick="switchView(&#39;weekly&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_view_week</span>
-              <span>Tampilan Mingguan</span>
-            </button>
-            <button id="btn-table" type="button" onclick="switchView(&#39;table&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_rows</span>
-              <span>Daftar Tabel (80)</span>
-            </button>
+            <a href="../manajemen_jadwal_ujian/code.html" aria-current="page" class="inline-flex items-center rounded-md bg-primary-container text-on-primary-container transition-colors duration-state-change justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Tampilan Mingguan" title="Tampilan Mingguan" data-tooltip="Tampilan Mingguan"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_view_week</span></a>
+            <a href="../manajemen_jadwal_ujian_daftar_tabel/code.html" class="inline-flex items-center rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Daftar Tabel (80)" title="Daftar Tabel (80)" data-tooltip="Daftar Tabel (80)"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_rows</span></a>
           </div>
         </section>
 
@@ -298,13 +292,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <section aria-label="Navigasi Mingguan" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 lg:p-5 shadow-card flex flex-col gap-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-2">
-                <button type="button" class="w-8 h-8 rounded-md border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" aria-label="Minggu sebelumnya">
+                <button type="button" class="w-8 h-8 rounded-md border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" aria-label="Minggu sebelumnya" data-tooltip="Sebelumnya" title="Sebelumnya">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
                 </button>
                 <span class="inline-flex items-center px-3 py-1.5 rounded-md border border-primary/30 bg-primary-container/50 text-on-primary-container font-label text-label-sm tabular-nums">
                   <span>21 Des 2026 – 25 Des 2026</span>
                 </span>
-                <button type="button" class="w-8 h-8 rounded-md border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" aria-label="Minggu berikutnya">
+                <button type="button" class="w-8 h-8 rounded-md border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant" aria-label="Minggu berikutnya" data-tooltip="Berikutnya" title="Berikutnya">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
                 </button>
               </div>
@@ -383,14 +377,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Action Buttons Row (Fixed at top) -->
           <div class="flex flex-wrap items-center justify-end gap-2">
-            <a href="../pusat_ujian_susulan/code.html" class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-md border border-warning/40 bg-warning-container text-on-warning-container font-label text-label-sm hover:opacity-90 transition-opacity">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
-              <span>Pusat Ujian Susulan</span>
-            </a>
-            <a href="../buat_jadwal_ujian_baru/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-              <span data-design-text-token="label-sm">Buat Jadwal Ujian Baru</span>
-            </a>
+            <a href="../pusat_ujian_susulan/code.html" class="inline-flex items-center h-10 rounded-md border border-warning/40 bg-warning-container text-on-warning-container hover:opacity-90 transition-opacity justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Pusat Ujian Susulan" title="Pusat Ujian Susulan" data-tooltip="Pusat Ujian Susulan"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span></a>
+            <a href="../buat_jadwal_ujian_baru/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center h-10 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 w-9 h-9 rounded-lg shrink-0" aria-label="Buat Jadwal Ujian Baru" title="Buat Jadwal Ujian Baru" data-tooltip="Buat Jadwal Ujian Baru"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
           </div>
 
           <!-- Selected Day Header -->
@@ -411,10 +399,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-sm text-on-surface-variant max-w-md">
               Belum ada pelaksanaan ujian yang dijadwalkan pada hari <strong id="empty-day-label" class="text-on-surface">Rabu, 23 Desember 2026</strong>.
             </p>
-            <a href="../buat_jadwal_ujian_baru/code.html" class="mt-2 inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover transition-colors">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-              <span>Buat Jadwal untuk Hari Ini</span>
-            </a>
+            <a href="../buat_jadwal_ujian_baru/code.html" class="mt-2 inline-flex items-center h-10 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-colors justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Buat Jadwal untuk Hari Ini" title="Buat Jadwal untuk Hari Ini" data-tooltip="Buat Jadwal untuk Hari Ini"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
           </section>
         </div>
 
@@ -444,7 +429,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="px-3 py-3 whitespace-nowrap font-label text-[12.5px] text-on-surface">Ruang 2</td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-[11px] text-on-surface-variant">Selesai</span></td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
-                    <a href="../detail_token_jadwal_ujian/code.html" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-primary-container/50 text-on-primary-container font-label text-[12px]">Detail &amp; Token</a>
+                    <a href="../detail_token_jadwal_ujian/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail &amp; Token" title="Detail &amp; Token" data-tooltip="Detail &amp; Token"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span></a>
                   </td>
                 </tr>
                 <tr class="hover:bg-surface-container-low transition-colors">
@@ -454,7 +439,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="px-3 py-3 whitespace-nowrap font-label text-[12.5px] text-on-surface">Ruang 5</td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-[11px] text-on-surface-variant">Selesai</span></td>
                   <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
-                    <a href="../detail_token_jadwal_ujian/code.html" class="px-2.5 py-1 rounded border border-outline-variant bg-surface-container-lowest hover:bg-primary-container/50 text-on-primary-container font-label text-[12px]">Detail &amp; Token</a>
+                    <a href="../detail_token_jadwal_ujian/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail &amp; Token" title="Detail &amp; Token" data-tooltip="Detail &amp; Token"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span></a>
                   </td>
                 </tr>
               </tbody>
@@ -470,7 +455,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-modal w-full max-w-md p-6 flex flex-col gap-5">
       <div class="flex items-center justify-between">
         <h3 id="schedule-modal-title" class="font-headline text-title-lg text-on-surface">Buat Jadwal Ujian Baru</h3>
-        <button type="button" onclick="closeScheduleModal()" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container-low" aria-label="Tutup modal">
+        <button type="button" onclick="closeScheduleModal()" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container-low" aria-label="Tutup modal" data-tooltip="Tutup" title="Tutup">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </button>
       </div>
@@ -508,12 +493,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
     function openScheduleModal() {
       const modal = document.getElementById('schedule-modal');
       modal.classList.remove('hidden');
@@ -561,5 +555,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </script>
 
+
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
 
 </body></html>

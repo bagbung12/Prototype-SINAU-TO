@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -286,7 +286,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section aria-label="Header Live Monitoring" class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 animate-fade-up">
           <div class="flex flex-col gap-1">
             <div class="flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
-              <a href="../monitoring_soal_pengawas/code.html" class="hover:text-on-primary-container">← Kembali ke Monitoring</a>
+              <a href="../monitoring_soal_pengawas/code.html" class="hover:text-on-primary-container inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Kembali ke Monitoring" title="Kembali ke Monitoring" data-tooltip="Kembali ke Monitoring"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></a>
               <span>•</span>
               <span class="uppercase">Completed</span>
             </div>
@@ -297,18 +297,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <a href="#daftar-peserta" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover transition-colors">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">group</span>
-              <span>Lihat Seluruh Peserta</span>
-            </a>
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-warning/40 bg-warning-container text-on-warning-container font-label text-label-sm hover:bg-warning-container/80 transition-colors">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">more_time</span>
-              <span>Beri Kompensasi Waktu (+ Menit)</span>
-            </button>
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-error/40 bg-error-container text-on-error-container font-label text-label-sm hover:bg-error-container/80 transition-colors">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">stop_circle</span>
-              <span>Stop Semua Siswa</span>
-            </button>
+            <a href="#daftar-peserta" class="inline-flex items-center h-9 rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors justify-center w-9 rounded-lg shrink-0" aria-label="Lihat Seluruh Peserta" title="Lihat Seluruh Peserta" data-tooltip="Lihat Seluruh Peserta"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span></a>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-warning/40 bg-warning-container text-on-warning-container hover:bg-warning-container/80 transition-colors justify-center w-9 rounded-lg shrink-0" aria-label="Beri Kompensasi Waktu (+ Menit)" title="Beri Kompensasi Waktu (+ Menit)" data-tooltip="Beri Kompensasi Waktu (+ Menit)"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_time</span></button>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-success/40 bg-success-container text-on-success-container hover:bg-success-container/80 transition-colors justify-center w-9 rounded-lg shrink-0" aria-label="Selesaikan Semua" title="Selesaikan Semua" data-tooltip="Selesaikan Semua"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span></button>
           </div>
         </section>
 
@@ -475,13 +466,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
   </script>
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
+
 
 
 </body></html>

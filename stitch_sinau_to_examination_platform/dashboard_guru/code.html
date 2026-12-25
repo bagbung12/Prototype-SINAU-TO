@@ -185,9 +185,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Navigasi Guru" class="flex flex-col gap-gutter-md">
           <div class="flex flex-col gap-1.5">
             <span class="px-3.5 font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Guru Pengampu</span>
-            <a href="../monitoring_soal_ujian/code.html" class="flex items-center gap-2 px-2.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface hover:translate-x-0.5 font-label text-[11.5px] leading-tight transition-all duration-state-change">
-              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">menu_book</span>
-              <span class="whitespace-nowrap">Administrasi Soal Mapel Siswa</span>
+            <a href="../monitoring_soal_ujian/code.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface hover:translate-x-0.5 font-label text-label-lg transition-all duration-state-change">
+              <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Administrasi Soal Mapel</span>
             </a>
           </div>
 
@@ -542,7 +542,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Right Column (4 cols): Teacher/Proctor Identity Card & Agenda Mengawas -->
         <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
           <!-- Teacher Identity Card -->
-          <section aria-label="Profil Guru Pengawas" class="bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-card overflow-hidden animate-fade-up-delay-1">
+          <section aria-label="Profil Guru Pengawas" class="relative bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-card overflow-hidden animate-fade-up-delay-1">
+            <a href="../sunting_profil_guru/code.html" class="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-sm transition-colors z-10" aria-label="Sunting Profil Guru" title="Sunting Profil">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+              <span>Sunting</span>
+            </a>
             <div class="p-gutter-lg flex flex-col items-center text-center gap-3">
               <img src="images/image_1.png" alt="Foto Profil Ibu Sari Wulandari" class="w-20 h-20 rounded-full object-cover border-4 border-surface-container-low shadow-xs">
               <div>
@@ -616,12 +620,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
     function filterRooms(status) {
       document.querySelectorAll('.room-tab-btn').forEach(function (btn) {
         var active = btn.getAttribute('data-room-tab') === status;

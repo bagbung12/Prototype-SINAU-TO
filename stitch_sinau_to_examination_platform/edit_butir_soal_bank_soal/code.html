@@ -227,13 +227,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="#" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -293,14 +293,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
         <!-- Page Heading & Action Buttons -->
         <section aria-label="Header Bank Soal" class="flex flex-wrap items-center justify-end gap-2.5">
-          <a href="../import_soal_excel_bank_soal/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
-            <span data-design-text-token="label-sm">Import Soal (Excel)</span>
-          </a>
-          <a href="../tambah_butir_soal_bank_soal/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-            <span data-design-text-token="label-sm">Tambah Butir Soal</span>
-          </a>
+          <button type="button" class="inline-flex items-center justify-center rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 h-9 rounded-lg shrink-0" aria-label="Download Template Excel" title="Download Template Excel" data-tooltip="Download Template Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span></button>
+          <a href="../import_soal_excel_bank_soal/code.html" class="inline-flex items-center justify-center h-10 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 h-9 rounded-lg shrink-0" aria-label="Import Soal (Excel)" title="Import Soal (Excel)" data-tooltip="Import Soal (Excel)"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span></a>
+          <a href="../tambah_butir_soal_bank_soal/code.html" class="inline-flex items-center justify-center h-10 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-colors duration-state-change w-9 h-9 rounded-lg shrink-0" aria-label="Tambah Butir Soal" title="Tambah Butir Soal" data-tooltip="Tambah Butir Soal"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
         </section>
 
         <!-- Summary Metrics -->
@@ -366,6 +361,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="all">Semua Tipe</option>
               <option value="Pilihan Ganda">Pilihan Ganda</option>
               <option value="PG Kompleks">PG Kompleks</option>
+              <option value="PG Satu Kategori">PG Satu Kategori</option>
+              <option value="Benar / Salah">Benar / Salah</option>
+              <option value="Isian Singkat">Isian Singkat</option>
               <option value="Uraian">Uraian</option>
             </select>
             <select id="filter-level" onchange="filterBank()" aria-label="Filter Tingkat Kesulitan" class="rounded-md border border-outline bg-surface-container-lowest pl-3 pr-8 py-2 font-label text-label-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
@@ -428,13 +426,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="py-3.5 pl-3 pr-4 align-top text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1">
-                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail MTK-9-0142">
+                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail MTK-9-0142" data-tooltip="Detail" title="Detail">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                       </a>
-                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit MTK-9-0142">
+                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit MTK-9-0142" data-tooltip="Edit" title="Edit">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                       </a>
-                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus MTK-9-0142">
+                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus MTK-9-0142" data-tooltip="Hapus" title="Hapus">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                       </button>
                     </div>
@@ -465,13 +463,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="py-3.5 pl-3 pr-4 align-top text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1">
-                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail IND-9-0088">
+                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail IND-9-0088" data-tooltip="Detail" title="Detail">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                       </a>
-                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit IND-9-0088">
+                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit IND-9-0088" data-tooltip="Edit" title="Edit">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                       </a>
-                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus IND-9-0088">
+                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus IND-9-0088" data-tooltip="Hapus" title="Hapus">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                       </button>
                     </div>
@@ -502,13 +500,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="py-3.5 pl-3 pr-4 align-top text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1">
-                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail IPA-8-0215">
+                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail IPA-8-0215" data-tooltip="Detail" title="Detail">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                       </a>
-                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit IPA-8-0215">
+                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit IPA-8-0215" data-tooltip="Edit" title="Edit">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                       </a>
-                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus IPA-8-0215">
+                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus IPA-8-0215" data-tooltip="Hapus" title="Hapus">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                       </button>
                     </div>
@@ -539,13 +537,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="py-3.5 pl-3 pr-4 align-top text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1">
-                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail BIG-7-0311">
+                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail BIG-7-0311" data-tooltip="Detail" title="Detail">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                       </a>
-                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit BIG-7-0311">
+                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit BIG-7-0311" data-tooltip="Edit" title="Edit">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                       </a>
-                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus BIG-7-0311">
+                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus BIG-7-0311" data-tooltip="Hapus" title="Hapus">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                       </button>
                     </div>
@@ -576,13 +574,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="py-3.5 pl-3 pr-4 align-top text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1">
-                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail MTK-9-0195">
+                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail MTK-9-0195" data-tooltip="Detail" title="Detail">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                       </a>
-                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit MTK-9-0195">
+                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit MTK-9-0195" data-tooltip="Edit" title="Edit">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                       </a>
-                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus MTK-9-0195">
+                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus MTK-9-0195" data-tooltip="Hapus" title="Hapus">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                       </button>
                     </div>
@@ -613,13 +611,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </td>
                   <td class="py-3.5 pl-3 pr-4 align-top text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1">
-                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail IPA-9-0402">
+                      <a href="../detail_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Lihat detail IPA-9-0402" data-tooltip="Detail" title="Detail">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
                       </a>
-                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit IPA-9-0402">
+                      <a href="../edit_butir_soal_bank_soal/code.html" class="p-1.5 rounded text-on-surface-variant hover:text-on-primary-container hover:bg-surface-container-low" aria-label="Edit IPA-9-0402" data-tooltip="Edit" title="Edit">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
                       </a>
-                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus IPA-9-0402">
+                      <button type="button" onclick="deleteBankRow(this)" class="p-1.5 rounded text-on-surface-variant hover:text-on-error-container hover:bg-error-container/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Hapus IPA-9-0402" data-tooltip="Hapus" title="Hapus">
                         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
                       </button>
                     </div>
@@ -638,12 +636,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
 
     function toggleSelectAll(master) {
       document.querySelectorAll('.bank-checkbox').forEach(cb => {
@@ -694,7 +701,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 id="bank-edit-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Edit Butir Soal</h2>
           <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Perbarui metadata, teks pertanyaan, atau kunci jawaban butir soal di Bank Soal.</p>
         </div>
-        <a href="../bank_soal/code.html" aria-label="Tutup" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+        <a href="../bank_soal/code.html" aria-label="Tutup" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change" data-tooltip="Tutup" title="Tutup">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </a>
       </div>
@@ -734,6 +741,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <select id="edit-soal-tipe" class="rounded-md border border-outline bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <option selected>Pilihan Ganda</option>
               <option>PG Kompleks</option>
+              <option>PG Satu Kategori</option>
               <option>Benar / Salah</option>
               <option>Isian Singkat</option>
               <option>Uraian</option>
@@ -788,5 +796,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </form>
     </div>
   </div>
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
+
 
 </body></html>

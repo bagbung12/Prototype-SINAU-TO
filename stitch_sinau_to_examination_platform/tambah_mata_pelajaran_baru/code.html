@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -278,15 +278,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
-        <section aria-label="Aksi Mata Pelajaran" class="flex items-center justify-end gap-gutter-md animate-fade-up">
-          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_mata_pelajaran_baru/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 shrink-0">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-            <span data-design-text-token="label-sm">Tambah Mata Pelajaran</span>
-          </a>
+        <!-- Summary Stat Cards -->
+        <section aria-label="Ringkasan Mata Pelajaran" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md animate-fade-up">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-5 shadow-card flex flex-col gap-1.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">JUMLAH MATA PELAJARAN</span>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline font-bold text-headline-lg text-on-surface tabular-nums">108</span>
+              <span class="font-body text-body-md text-on-surface-variant">Mapel</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-5 shadow-card flex flex-col gap-1.5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">JUMLAH GURU PENGAMPU</span>
+            <div class="flex items-baseline gap-2">
+              <span class="font-headline font-bold text-headline-lg text-on-surface tabular-nums">28</span>
+              <span class="font-body text-body-md text-on-surface-variant">guru</span>
+            </div>
+          </div>
         </section>
 
-        <!-- Subjects Table (Without Gambar Sampul) -->
-        <section aria-label="Tabel Mata Pelajaran" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-card animate-fade-up-delay-1">
+        <div class="flex flex-col gap-3 animate-fade-up-delay-1">
+          <section aria-label="Aksi Mata Pelajaran" class="flex items-center justify-end gap-gutter-md">
+            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_mata_pelajaran_baru/code.html" class="inline-flex items-center justify-center h-10 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 shrink-0 w-9 h-9 rounded-lg" aria-label="Tambah Mata Pelajaran" title="Tambah Mata Pelajaran" data-tooltip="Tambah Mata Pelajaran"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
+          </section>
+
+          <!-- Subjects Table (Without Gambar Sampul) -->
+          <section aria-label="Tabel Mata Pelajaran" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-card">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -314,54 +330,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col gap-0.5"><span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Bahasa Inggris</span><span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span></div></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Gita Ayu Pradira, M.Pd., Gr.</span></td>
-                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-on-surface-variant">Detail</span><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">BIJ</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col gap-0.5"><span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Bahasa Jawa</span><span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span></div></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Sayang Ayu Setiani, M.Pd.</span></td>
-                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-on-surface-variant">Detail</span><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">BIN</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col gap-0.5"><span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Bahasa Indonesia</span><span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span></div></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Nadiya Lathifah Hani, M.Pd., Gr.</span></td>
-                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-on-surface-variant">Detail</span><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">BK</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col gap-0.5"><span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Bimbingan Konseling</span><span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span></div></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Fadhila Yudhi H, S.Pd., Gr.</span></td>
-                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-on-surface-variant">Detail</span><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">INF</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col gap-0.5"><span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Informatika</span><span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span></div></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Mustofa Yulian Said, S.Pd.</span></td>
-                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-on-surface-variant">Detail</span><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">IPA</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col gap-0.5"><span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Ilmu Pengetahuan Alam</span><span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">2 Guru Pengampu</span></div></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col items-start gap-1"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Puspita M. A. Dewantari, M.Pd.</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Nur Alsa Wulan Safitri, S.Pd.</span></div></td>
-                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-on-surface-variant">Detail</span><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
                 </tr>
                 <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">IPS</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><div class="flex flex-col gap-0.5"><span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Ilmu Pengetahuan Sosial</span><span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span></div></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span></td>
                   <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm"><span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>Amarudin Annas, M.Pd., Gr.</span></td>
-                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap"><div class="inline-flex items-center gap-3"><span class="font-label text-label-sm text-on-surface-variant">Detail</span><span class="font-label text-label-sm text-primary">Edit</span><span class="font-label text-label-sm text-on-error-container">Hapus</span></div></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
+        </div>
       </main>
     </div>
   </div>
@@ -371,7 +388,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div role="dialog" aria-modal="true" aria-labelledby="s-create-title" class="bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-float max-w-md w-full p-6 flex flex-col gap-4">
       <div class="flex items-center justify-between gap-3">
         <h2 id="s-create-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Tambah Mata Pelajaran</h2>
-        <a href="../mata_pelajaran/code.html" aria-label="Tutup" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+        <a href="../mata_pelajaran/code.html" aria-label="Tutup" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change" data-tooltip="Tutup" title="Tutup">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </a>
       </div>
@@ -444,7 +461,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="flex items-center justify-end gap-2 pt-2">
         <a href="../mata_pelajaran/code.html" class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">Batal</a>
-        <a href="../mata_pelajaran/code.html" class="px-5 py-2 rounded-lg bg-royal-blue text-on-primary font-label text-label-md hover:bg-primary-hover shadow-xs transition-colors duration-state-change">Simpan Mapel</a>
+        <a href="../mata_pelajaran/code.html" class="px-5 py-2 rounded-lg bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover shadow-xs transition-colors duration-state-change">Simpan Mapel</a>
       </div>
     </div>
   </div>
@@ -454,12 +471,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
   </script>
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
+
 
 </body></html>

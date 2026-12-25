@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -304,14 +304,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Action Buttons (Above right of 5 Konfigurasi) -->
         <section aria-label="Aksi Ruang Ujian" class="flex flex-wrap items-center justify-end gap-2.5">
-          <button type="button" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
-            <span data-design-text-token="label-sm">Unduh Template Excel</span>
-          </button>
-          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_ruang_ujian_baru/code.html" class="inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
-            <span data-design-text-token="label-sm">Tambah Ruang Ujian</span>
-          </a>
+          <button type="button" class="inline-flex items-center justify-center h-10 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 h-9 rounded-lg shrink-0" aria-label="Unduh Template Excel" title="Unduh Template Excel" data-tooltip="Unduh Template Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span></button>
+          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_ruang_ujian_baru/code.html" class="inline-flex items-center justify-center h-10 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 w-9 h-9 rounded-lg shrink-0" aria-label="Tambah Ruang Ujian" title="Tambah Ruang Ujian" data-tooltip="Tambah Ruang Ujian"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
         </section>
 
         <!-- Rooms Configuration Table -->
@@ -396,7 +390,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 id="modal-room-create-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Tambah Ruang Ujian Baru</h2>
           <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Konfigurasi ruangan fisik, denah duduk, dan peserta ujian.</p>
         </div>
-        <a href="../ruang_ujian/code.html" class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" aria-label="Tutup modal">
+        <a href="../ruang_ujian/code.html" class="p-1.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" aria-label="Tutup modal" data-tooltip="Tutup" title="Tutup">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
         </a>
       </div>
@@ -436,12 +430,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
   </script>
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
+
 
 </body></html>

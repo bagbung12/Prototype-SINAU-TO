@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
@@ -284,7 +284,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-md">
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-sm text-on-surface-variant animate-fade-up">
-          <a href="../manajemen_jadwal_ujian/code.html" class="hover:text-on-primary-container transition-colors">← Kembali ke Manajemen Jadwal Ujian</a>
+          <a href="../manajemen_jadwal_ujian/code.html" class="hover:text-on-primary-container transition-colors inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Kembali ke Manajemen Jadwal Ujian" title="Kembali ke Manajemen Jadwal Ujian" data-tooltip="Kembali ke Manajemen Jadwal Ujian"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span></a>
           <span>/</span>
           <span class="text-on-surface">Detail &amp; Token: Susulan IPA – Tasya</span>
         </nav>
@@ -311,13 +311,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <a href="../detail_ruang_ujian_denah_duduk/code.html" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low transition-colors">
-              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">grid_view</span>
-              <span>Denah Duduk (Ruang Ujian)</span>
-            </a>
-            <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-error/40 bg-error-container/40 text-on-error-container font-label text-label-sm hover:bg-error-container transition-colors">
-              <span>Hapus Jadwal</span>
-            </button>
+            <a href="../detail_ruang_ujian_denah_duduk/code.html" class="inline-flex items-center h-9 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors justify-center w-9 rounded-lg shrink-0" aria-label="Denah Duduk (Ruang Ujian)" title="Denah Duduk (Ruang Ujian)" data-tooltip="Denah Duduk (Ruang Ujian)"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span></a>
+            <button type="button" class="inline-flex items-center h-9 rounded-md border border-error/40 bg-error-container/40 text-on-error-container hover:bg-error-container transition-colors justify-center w-9 rounded-lg shrink-0" aria-label="Hapus Jadwal" title="Hapus Jadwal" data-tooltip="Hapus Jadwal"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
           </div>
         </section>
 
@@ -389,25 +384,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <span class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Token Ruangan Siswa</span>
                   <span id="room-token" class="font-mono font-bold text-title-lg text-on-primary-container tracking-wider">UNY - M2MZ</span>
                 </div>
-                <button type="button" onclick="copyToken()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/40 text-on-surface font-label text-[12px]">
-                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
-                  <span id="copy-label">Salin</span>
-                </button>
+                <button type="button" onclick="copyToken()" class="inline-flex items-center rounded border border-outline-variant bg-surface-container-low hover:bg-primary-container/40 text-on-surface text-[12px] justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Salin" title="Salin" data-tooltip="Salin"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span></button>
               </div>
 
               <div class="flex items-center gap-2">
-                <button type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-md border border-warning/40 bg-warning-container text-on-warning-container font-label text-[12px]">
-                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">pause</span>
-                  <span>Pause</span>
-                </button>
-                <button type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-[12px] hover:bg-surface-container-low">
-                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">refresh</span>
-                  <span>Refresh</span>
-                </button>
-                <button type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-md border border-error/40 bg-error-container/40 text-on-error-container font-label text-[12px] hover:bg-error-container">
-                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">block</span>
-                  <span>Nonaktifkan</span>
-                </button>
+                <button type="button" class="inline-flex items-center rounded-md border border-warning/40 bg-warning-container text-on-warning-container text-[12px] justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Pause" title="Pause" data-tooltip="Pause"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span></button>
+                <button type="button" class="inline-flex items-center rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface text-[12px] hover:bg-surface-container-low justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Refresh" title="Refresh" data-tooltip="Refresh"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span></button>
+                <button type="button" class="inline-flex items-center rounded-md border border-error/40 bg-error-container/40 text-on-error-container text-[12px] hover:bg-error-container justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Nonaktifkan" title="Nonaktifkan" data-tooltip="Nonaktifkan"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">block</span></button>
               </div>
             </div>
           </div>
@@ -421,10 +404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p class="font-body text-[12px] text-on-surface-variant">Unggah soal langsung ke paket ujian (Excel + ZIP Gambar) tanpa alur perantara Bank Soal, lalu petakan paket soal ke rombel kelas atau siswa ABK.</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-              <button type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-outline bg-surface-container-lowest text-on-surface font-label text-label-sm hover:bg-surface-container-low">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
-                <span>Template Excel</span>
-              </button>
+              <button type="button" class="inline-flex items-center h-9 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low justify-center w-9 rounded-lg shrink-0" aria-label="Template Excel" title="Template Excel" data-tooltip="Template Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span></button>
               <span class="inline-flex items-center gap-1 h-9 px-3 rounded-md border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-sm">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
                 <span>Paket Terkunci</span>
@@ -443,7 +423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-[11px]">
                   <span class="text-on-surface-variant">Paket Terhubung</span>
-                  <a href="../kelola_butir_soal/code.html" class="font-label text-on-primary-container hover:underline">Lihat Soal →</a>
+                  <a href="../kelola_butir_soal/code.html" class="text-on-primary-container hover:underline inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Lihat Soal" title="Lihat Soal" data-tooltip="Lihat Soal"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                 </div>
               </div>
               <div class="rounded-lg border border-outline-variant bg-surface-container-low/40 p-3 flex flex-col justify-between gap-2">
@@ -454,7 +434,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-[11px]">
                   <span class="text-on-surface-variant">Paket Terhubung</span>
-                  <a href="../kelola_butir_soal/code.html" class="font-label text-on-primary-container hover:underline">Lihat Soal →</a>
+                  <a href="../kelola_butir_soal/code.html" class="text-on-primary-container hover:underline inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Lihat Soal" title="Lihat Soal" data-tooltip="Lihat Soal"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                 </div>
               </div>
               <div class="rounded-lg border border-outline-variant bg-surface-container-low/40 p-3 flex flex-col justify-between gap-2">
@@ -465,7 +445,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-[11px]">
                   <span class="text-on-surface-variant">Paket Terhubung</span>
-                  <a href="../kelola_butir_soal/code.html" class="font-label text-on-primary-container hover:underline">Lihat Soal →</a>
+                  <a href="../kelola_butir_soal/code.html" class="text-on-primary-container hover:underline inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Lihat Soal" title="Lihat Soal" data-tooltip="Lihat Soal"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                 </div>
               </div>
               <div class="rounded-lg border border-outline-variant bg-surface-container-low/40 p-3 flex flex-col justify-between gap-2">
@@ -476,7 +456,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-[11px]">
                   <span class="text-on-surface-variant">Paket Terhubung</span>
-                  <a href="../kelola_butir_soal/code.html" class="font-label text-on-primary-container hover:underline">Lihat Soal →</a>
+                  <a href="../kelola_butir_soal/code.html" class="text-on-primary-container hover:underline inline-flex items-center justify-center w-9 h-9 rounded-lg shrink-0" aria-label="Lihat Soal" title="Lihat Soal" data-tooltip="Lihat Soal"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                 </div>
               </div>
             </div>
@@ -512,13 +492,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="rounded-xl border border-outline-variant overflow-hidden">
-              <div class="px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant">
-                <h4 class="font-headline font-bold text-[12px] uppercase tracking-wider text-on-surface">2. Penugasan Paket Khusus Siswa ABK / Individual — Ruang 2</h4>
+              <div class="px-4 py-2.5 bg-surface-container-low/60 border-b border-outline-variant flex items-center justify-between gap-2">
+                <h4 class="font-headline font-bold text-[12px] uppercase tracking-wider text-on-surface">2. Penugasan Paket Khusus Siswa  / Individual — Ruang 2</h4>
+                <a href="../penugasan_paket_siswa_individual/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-on-primary hover:bg-primary-hover transition-colors shrink-0" aria-label="Tambah Siswa" title="Tambah Siswa" data-tooltip="Tambah Siswa">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                </a>
               </div>
               <table class="w-full text-left border-collapse text-[12.5px]">
                 <thead>
                   <tr class="border-b border-outline-variant text-[11px] text-on-surface-variant uppercase">
-                    <th class="px-4 py-2.5">Siswa ABK</th>
+                    <th class="px-4 py-2.5">Siswa</th>
                     <th class="px-3 py-2.5">Paket Soal Khusus</th>
                     <th class="px-4 py-2.5 text-right">Aksi</th>
                   </tr>
@@ -527,7 +510,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <tr>
                     <td class="px-4 py-2.5">
                       <span class="font-headline font-bold text-on-surface">Anastasya Jathiningrum Widadi</span>
-                      <span class="ml-1 px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-[10px]">ABK / Khusus</span>
+<span class="ml-1 px-1.5 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-[10px]"> Khusus</span>
                       <span class="block font-mono text-[11px] text-on-surface-variant">NIS: 132098592 • VIII B • Kursi 5 (Ruang 2)</span>
                     </td>
                     <td class="px-3 py-2.5"><span class="px-2.5 py-1 rounded bg-warning-container text-on-warning-container font-label text-[11.5px]">(8) IPA</span></td>
@@ -538,7 +521,179 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
         </section>
+
+        <!-- Daftar Peserta & Status Pengerjaan Card -->
+        <section aria-label="Daftar Peserta dan Status Pengerjaan" class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-card overflow-hidden animate-fade-up-delay-2">
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                  Daftar Peserta &amp; Status Pengerjaan • <span class="text-primary">Ruang 2</span>
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[11px] font-medium">22 Peserta di Denah</span>
+              </div>
+              <p class="font-body text-[12px] text-on-surface-variant">Data peserta resmi yang ditempatkan pada denah duduk ruangan. Status pengerjaan diperbarui realtime.</p>
+            </div>
+            <a href="../detail_ruang_ujian_denah_duduk/code.html" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm transition-colors duration-state-change shrink-0 self-start sm:self-auto">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+              <span>Denah Kursi</span>
+            </a>
+          </div>
+
+          <div class="px-5 py-3 bg-surface-container-low/40 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-label text-[11px] uppercase tracking-wider text-on-surface-variant mr-1">Filter Ruangan:</span>
+              <button type="button" onclick="setRoomFilter(this)" class="room-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-label text-[11.5px] font-medium transition-colors duration-state-change">Ruang 2 (22)</button>
+              <button type="button" onclick="setRoomFilter(this)" class="room-filter-btn px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-[11.5px] font-medium transition-colors duration-state-change">Semua Ruangan (22)</button>
+            </div>
+            <span class="font-body text-[12px] text-on-surface-variant">
+              Kapasitas: <strong class="text-on-surface">30 Kursi</strong> • Peserta Terdaftar di Denah: <strong class="text-primary tabular-nums">22</strong>
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low/60">
+                  <th class="py-3 pl-5 pr-3 font-label text-[11px] uppercase tracking-wider text-on-surface-variant w-12">No</th>
+                  <th class="py-3 px-3 font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Nama Siswa &amp; NIS</th>
+                  <th class="py-3 px-3 font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Rombel Kelas</th>
+                  <th class="py-3 px-3 font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Paket Soal Terpilih</th>
+                  <th class="py-3 px-3 font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Ruang &amp; Kursi</th>
+                  <th class="py-3 px-3 font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Status Ujian</th>
+                  <th class="py-3 pl-3 pr-5 text-right font-label text-[11px] uppercase tracking-wider text-on-surface-variant">Aktivitas Terakhir</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant text-[12.5px]">
+                <tr class="hover:bg-surface-container-low/40 transition-colors">
+                  <td class="py-3.5 pl-5 pr-3 font-mono text-on-surface-variant tabular-nums">1</td>
+                  <td class="py-3.5 px-3">
+                    <span class="font-headline font-bold text-on-surface block">Al Ghazi Keiji Baskara</span>
+                    <span class="font-mono text-[11px] text-on-surface-variant">NIS: 136492668 • NISN: -</span>
+                  </td>
+                  <td class="py-3.5 px-3 font-label text-on-surface">VII B</td>
+                  <td class="py-3.5 px-3 font-label text-on-error-container">Belum Ada Paket</td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-label text-[11px] whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">location_on</span>
+                      <span>Ruang 2 • Kursi #8</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-[11px] uppercase whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                      <span>Belum Mulai</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-5 text-right font-mono text-on-surface-variant">-</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/40 transition-colors">
+                  <td class="py-3.5 pl-5 pr-3 font-mono text-on-surface-variant tabular-nums">2</td>
+                  <td class="py-3.5 px-3">
+                    <span class="font-headline font-bold text-on-surface block">Astrobinowo Danurwedha Priyotomo</span>
+                    <span class="font-mono text-[11px] text-on-surface-variant">NIS: 132330776 • NISN: -</span>
+                  </td>
+                  <td class="py-3.5 px-3 font-label text-on-surface">VII A</td>
+                  <td class="py-3.5 px-3 font-label text-on-error-container">Belum Ada Paket</td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-label text-[11px] whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">location_on</span>
+                      <span>Ruang 2 • Kursi #10</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-[11px] uppercase whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                      <span>Belum Mulai</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-5 text-right font-mono text-on-surface-variant">-</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/40 transition-colors">
+                  <td class="py-3.5 pl-5 pr-3 font-mono text-on-surface-variant tabular-nums">3</td>
+                  <td class="py-3.5 px-3">
+                    <span class="font-headline font-bold text-on-surface block">Cataleya Alanza</span>
+                    <span class="font-mono text-[11px] text-on-surface-variant">NIS: 139019258 • NISN: -</span>
+                  </td>
+                  <td class="py-3.5 px-3 font-label text-on-surface">VII B</td>
+                  <td class="py-3.5 px-3 font-label text-on-error-container">Belum Ada Paket</td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-label text-[11px] whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">location_on</span>
+                      <span>Ruang 2 • Kursi #19</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-[11px] uppercase whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                      <span>Belum Mulai</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-5 text-right font-mono text-on-surface-variant">-</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/40 transition-colors">
+                  <td class="py-3.5 pl-5 pr-3 font-mono text-on-surface-variant tabular-nums">4</td>
+                  <td class="py-3.5 px-3">
+                    <span class="font-headline font-bold text-on-surface block">Gendhis Anindya Putri</span>
+                    <span class="font-mono text-[11px] text-on-surface-variant">NIS: 147453073 • NISN: -</span>
+                  </td>
+                  <td class="py-3.5 px-3 font-label text-on-surface">VII A</td>
+                  <td class="py-3.5 px-3 font-label text-on-error-container">Belum Ada Paket</td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-label text-[11px] whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">location_on</span>
+                      <span>Ruang 2 • Kursi #21</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-3">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-[11px] uppercase whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                      <span>Belum Mulai</span>
+                    </span>
+                  </td>
+                  <td class="py-3.5 pl-3 pr-5 text-right font-mono text-on-surface-variant">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Siswa Paket Khusus -->
+  <div id="special-student-modal" class="fixed inset-0 z-50 bg-on-surface/40 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="special-student-modal-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-modal w-full max-w-md p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h3 id="special-student-modal-title" class="font-headline text-title-lg text-on-surface">Tambah Siswa Paket Khusus</h3>
+        <button type="button" onclick="closeSpecialStudentModal()" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container-low" aria-label="Tutup modal" title="Tutup">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); closeSpecialStudentModal();" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="special-student-select" class="font-label text-label-sm text-on-surface">Pilih Siswa (Ruang 2)</label>
+          <select id="special-student-select" class="rounded-md border border-outline bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <option>Al Ghazi Keiji Baskara (VII B • Kursi #8)</option>
+            <option>Astrobinowo Danurwedha Priyotomo (VII A • Kursi #10)</option>
+            <option>Cataleya Alanza (VII B • Kursi #19)</option>
+            <option>Gendhis Anindya Putri (VII A • Kursi #21)</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="special-packet-select" class="font-label text-label-sm text-on-surface">Paket Soal Khusus</label>
+          <select id="special-packet-select" class="rounded-md border border-outline bg-surface-container-lowest px-3 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <option>(7) IPA Mod Ayoni (IPA7-MOD-B)</option>
+            <option>(7) IPA (IPA7-REG)</option>
+            <option>(8) IPA (IPA8-REG)</option>
+            <option>(9) IPA (IPA9-REG)</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSpecialStudentModal()" class="px-4 py-2 rounded-md border border-outline bg-surface-container-lowest font-label text-label-sm text-on-surface hover:bg-surface-container-low">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover">Simpan Penugasan</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -547,18 +702,91 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
+    }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
+    function openSpecialStudentModal() {
+      var modal = document.getElementById('special-student-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeSpecialStudentModal() {
+      var modal = document.getElementById('special-student-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
     function copyToken() {
       const lbl = document.getElementById('copy-label');
       lbl.textContent = 'Tersalin';
       setTimeout(() => { lbl.textContent = 'Salin'; }, 1500);
     }
+    function setRoomFilter(btn) {
+      document.querySelectorAll('.room-filter-btn').forEach(function (el) {
+        el.classList.remove('bg-primary', 'text-on-primary');
+        el.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface', 'hover:bg-surface-container-low');
+      });
+      btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface', 'hover:bg-surface-container-low');
+      btn.classList.add('bg-primary', 'text-on-primary');
+    }
   </script>
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script><div id="admin-hover-tooltip" role="tooltip" class="fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap"></div>
+
 
 
 </body></html>

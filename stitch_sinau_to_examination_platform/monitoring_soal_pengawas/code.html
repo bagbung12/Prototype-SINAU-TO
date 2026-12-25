@@ -214,13 +214,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex flex-col gap-0.5">
             <span class="px-3 pb-1 font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Ujian &amp; Soal</span>
-            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
-              <span data-design-text-token="label-md">Manajemen Soal</span>
-            </a>
             <a href="../bank_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">library_books</span>
               <span data-design-text-token="label-md">Bank Soal</span>
+            </a>
+            <a href="../manajemen_soal/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">layers</span>
+              <span data-design-text-token="label-md">Manajemen Soal</span>
             </a>
             <a href="../manajemen_jadwal_ujian/code.html" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[19px]" aria-hidden="true">calendar_month</span>
@@ -285,78 +285,112 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           
         </section>
 
-        <!-- Sessions List Card -->
-        <section aria-label="Daftar Jadwal Ujian dan Sesi Pengawasan" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-card animate-fade-up-delay-1">
-          <div class="px-5 py-4 border-b border-outline-variant">
-            <h3 class="font-headline text-title-md text-on-surface">Daftar Jadwal Ujian &amp; Sesi Pengawasan</h3>
+        <!-- Sessions Table Card (Bold Borders matching AdminScheduleTable) -->
+        <section aria-label="Daftar Jadwal Ujian dan Sesi Pengawasan" class="bg-surface-container-lowest border-2 border-outline rounded-xl overflow-hidden shadow-card animate-fade-up-delay-1">
+          <div class="px-5 py-4 border-b-2 border-outline bg-surface-container-lowest flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">monitoring</span>
+              <h3 class="font-headline text-title-md text-on-surface">Daftar Jadwal Ujian &amp; Sesi Pengawasan</h3>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-on-surface">3 Sesi Pengawasan</span>
           </div>
 
-          <div class="divide-y divide-outline-variant">
-            <!-- Row 1 (Ganjil: Putih) -->
-            <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface-container-lowest hover:bg-primary-container/20 transition-colors">
-              <div class="flex flex-col gap-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-[11.5px]">Token: EIT9UG</span>
-                </div>
-                <h4 class="font-headline font-bold text-title-md text-on-surface">Susulan IPA – Tasya</h4>
-                <p class="font-body text-body-sm text-on-surface-variant text-balance">
-                  Mapel: <strong class="text-on-surface">Ilmu Pengetahuan Alam (IPA)</strong> • Tanggal: 08 Dec 2026 • Pukul: 12:00 – 13:30 WIB (90 menit)
-                </p>
-                <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                  <span class="font-body text-[12px] text-on-surface-variant">Pengawas:</span>
-                  <span class="px-2.5 py-0.5 rounded-md bg-surface-container-low border border-outline-variant font-label text-[12px] text-on-surface">Ruang 2: Gita Ayu Pradira, M.Pd., Gr.</span>
-                </div>
-              </div>
-              <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover transition-colors shrink-0 self-start lg:self-center">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
-                <span>Buka Live Monitoring</span>
-              </a>
-            </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b-2 border-outline bg-surface-container-low">
+                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface text-center w-12 whitespace-nowrap">No</th>
+                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Jadwal Ujian &amp; Token</th>
+                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Mata Pelajaran</th>
+                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Tanggal &amp; Waktu</th>
+                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Ruang &amp; Pengawas</th>
+                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface whitespace-nowrap">Status</th>
+                  <th scope="col" class="px-3 py-3 text-center font-headline text-[11px] uppercase tracking-wider text-on-surface whitespace-nowrap">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-outline">
+                <!-- Row 1 -->
+                <tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors">
+                  <td class="px-3 py-3 border-r-2 border-outline text-center font-mono text-[12px] font-semibold text-on-surface-variant whitespace-nowrap">1</td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <div class="font-headline font-bold text-[13px] text-on-surface">Susulan IPA – Tasya</div>
+                    <div class="mt-1">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/70 text-on-primary-container font-mono text-[11px]">Token: EIT9UG</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label text-[11px]">Ilmu Pengetahuan Alam (IPA)</span>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <div class="font-mono text-[11.5px] text-on-surface">08 Dec 2026 • 12:00–13:30 WIB</div>
+                    <div class="font-body text-[11px] text-on-surface-variant">Durasi: 90 menit</div>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-low border border-outline font-label text-[11.5px] text-on-surface">Ruang 2: Gita Ayu Pradira, M.Pd., Gr.</span>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
+                  </td>
+                  <td class="px-3 py-3 text-center whitespace-nowrap">
+                    <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-colors" aria-label="Buka Live Monitoring" title="Buka Live Monitoring" data-tooltip="Buka Live Monitoring"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span></a>
+                  </td>
+                </tr>
 
-            <!-- Row 2 (Genap: Biru Soft) -->
-            <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface-container-low/75 hover:bg-primary-container/25 transition-colors">
-              <div class="flex flex-col gap-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container/80 text-on-primary-container font-mono text-[11.5px]">Token: LAXZAJ</span>
-                </div>
-                <h4 class="font-headline font-bold text-title-md text-on-surface">Susulan Matematika – Alvaro</h4>
-                <p class="font-body text-body-sm text-on-surface-variant text-balance">
-                  Mapel: <strong class="text-on-surface">Matematika (MTK)</strong> • Tanggal: 07 Dec 2026 • Pukul: 07:45 – 09:45 WIB (120 menit)
-                </p>
-                <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                  <span class="font-body text-[12px] text-on-surface-variant">Pengawas:</span>
-                  <span class="px-2.5 py-0.5 rounded-md bg-surface-container-lowest border border-outline-variant font-label text-[12px] text-on-surface">Ruang 2: Fadhila Yudhi H, S.Pd., Gr.</span>
-                </div>
-              </div>
-              <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-surface-container-lowest text-primary border border-primary/40 font-label text-label-sm font-bold shadow-xs hover:bg-primary-container/30 transition-colors shrink-0 self-start lg:self-center">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
-                <span class="font-bold">Buka Live Monitoring</span>
-              </a>
-            </div>
+                <!-- Row 2 -->
+                <tr class="bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+                  <td class="px-3 py-3 border-r-2 border-outline text-center font-mono text-[12px] font-semibold text-on-surface-variant whitespace-nowrap">2</td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <div class="font-headline font-bold text-[13px] text-on-surface">Susulan Matematika – Alvaro</div>
+                    <div class="mt-1">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/70 text-on-primary-container font-mono text-[11px]">Token: LAXZAJ</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label text-[11px]">Matematika (MTK)</span>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <div class="font-mono text-[11.5px] text-on-surface">07 Dec 2026 • 07:45–09:45 WIB</div>
+                    <div class="font-body text-[11px] text-on-surface-variant">Durasi: 120 menit</div>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline font-label text-[11.5px] text-on-surface">Ruang 2: Fadhila Yudhi H, S.Pd., Gr.</span>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
+                  </td>
+                  <td class="px-3 py-3 text-center whitespace-nowrap">
+                    <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-lowest text-primary border border-primary/40 shadow-xs hover:bg-primary-container/30 transition-colors" aria-label="Buka Live Monitoring" title="Buka Live Monitoring" data-tooltip="Buka Live Monitoring"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span></a>
+                  </td>
+                </tr>
 
-            <!-- Row 3 (Ganjil: Putih) -->
-            <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface-container-lowest hover:bg-primary-container/20 transition-colors">
-              <div class="flex flex-col gap-1.5">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-[11.5px]">Token: I8B7VR</span>
-                </div>
-                <h4 class="font-headline font-bold text-title-md text-on-surface">Susulan IPS Abyan</h4>
-                <p class="font-body text-body-sm text-on-surface-variant text-balance">
-                  Mapel: <strong class="text-on-surface">Ilmu Pengetahuan Sosial (IPS)</strong> • Tanggal: 07 Dec 2026 • Pukul: 07:49 – 09:19 WIB (90 menit)
-                </p>
-                <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                  <span class="font-body text-[12px] text-on-surface-variant">Pengawas:</span>
-                  <span class="px-2.5 py-0.5 rounded-md bg-surface-container-low border border-outline-variant font-label text-[12px] text-on-surface">Ruang 3: Amarudin Annas, M.Pd., Gr.</span>
-                </div>
-              </div>
-              <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-primary text-on-primary font-label text-label-sm shadow-xs hover:bg-primary-hover transition-colors shrink-0 self-start lg:self-center">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
-                <span>Buka Live Monitoring</span>
-              </a>
-            </div>
+                <!-- Row 3 -->
+                <tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors">
+                  <td class="px-3 py-3 border-r-2 border-outline text-center font-mono text-[12px] font-semibold text-on-surface-variant whitespace-nowrap">3</td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <div class="font-headline font-bold text-[13px] text-on-surface">Susulan IPS Abyan</div>
+                    <div class="mt-1">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/70 text-on-primary-container font-mono text-[11px]">Token: I8B7VR</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label text-[11px]">Ilmu Pengetahuan Sosial (IPS)</span>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <div class="font-mono text-[11.5px] text-on-surface">07 Dec 2026 • 07:49–09:19 WIB</div>
+                    <div class="font-body text-[11px] text-on-surface-variant">Durasi: 90 menit</div>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-low border border-outline font-label text-[11.5px] text-on-surface">Ruang 3: Amarudin Annas, M.Pd., Gr.</span>
+                  </td>
+                  <td class="px-3 py-3 border-r-2 border-outline whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
+                  </td>
+                  <td class="px-3 py-3 text-center whitespace-nowrap">
+                    <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-colors" aria-label="Buka Live Monitoring" title="Buka Live Monitoring" data-tooltip="Buka Live Monitoring"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span></a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
       </main>
@@ -368,13 +402,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
   </script>
 
+
+
+  <script>
+    (function () {
+      if (window.__adminTooltipInit) return;
+      window.__adminTooltipInit = true;
+      var tip = document.createElement('div');
+      tip.id = 'admin-hover-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.className = 'fixed z-50 pointer-events-none hidden rounded-md bg-on-surface px-2.5 py-1 font-label text-[11px] font-medium text-surface-container-lowest shadow-float whitespace-nowrap';
+      document.body.appendChild(tip);
+
+      var activeEl = null;
+      function showTip(el) {
+        var text = el.getAttribute('data-tooltip');
+        if (!text) return;
+        activeEl = el;
+        tip.textContent = text;
+        tip.classList.remove('hidden');
+        var rect = el.getBoundingClientRect();
+        var tipRect = tip.getBoundingClientRect();
+        var top = rect.top - tipRect.height - 6;
+        if (top < 6) top = rect.bottom + 6;
+        var left = rect.left + (rect.width - tipRect.width) / 2;
+        if (left < 6) left = 6;
+        if (left + tipRect.width > window.innerWidth - 6) left = window.innerWidth - tipRect.width - 6;
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+      function hideTip() {
+        activeEl = null;
+        tip.classList.add('hidden');
+      }
+      document.addEventListener('mouseover', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+        else if (activeEl) hideTip();
+      });
+      document.addEventListener('focusin', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-tooltip]') : null;
+        if (el) showTip(el);
+      });
+      document.addEventListener('focusout', hideTip);
+      window.addEventListener('scroll', hideTip, true);
+    })();
+  </script>
 
 </body></html>

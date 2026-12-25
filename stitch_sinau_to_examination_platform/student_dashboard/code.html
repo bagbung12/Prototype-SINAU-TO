@@ -558,89 +558,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
-            <!-- Bottom White Card: 4 Circular Progress Donuts (Preserved from StudentDashboard) -->
-            <section aria-label="Ringkasan Progres Try Out" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg shadow-card hover:shadow-card-hover transition-all duration-200 animate-fade-up-delay-2 flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Progres &amp; Kehadiran Try Out</h2>
-                <a href="../examination_result/code.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Lihat Riwayat</a>
-              </div>
-
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md pt-1">
-                <div class="flex flex-col items-center gap-2.5">
-                  <div class="relative w-24 h-24 flex items-center justify-center">
-                    <svg class="w-24 h-24 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                      <circle cx="18" cy="18" r="15" fill="none" stroke="#F1F5F9" stroke-width="3.5"></circle>
-                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#10B981" stroke-width="3.5" stroke-dasharray="74 94.2" data-arc="74 94.2" stroke-linecap="round"></circle>
-                    </svg>
-                    <span class="absolute font-headline text-headline-sm text-on-surface tabular-nums" data-count-to="11">11</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-success shrink-0" aria-hidden="true"></span>
-                    <div class="flex flex-col leading-tight">
-                      <span class="font-label text-label-sm text-on-surface tabular-nums">11/14</span>
-                      <span class="font-body text-[11px] text-on-surface-variant">Selesai</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex flex-col items-center gap-2.5">
-                  <div class="relative w-24 h-24 flex items-center justify-center">
-                    <svg class="w-24 h-24 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                      <circle cx="18" cy="18" r="15" fill="none" stroke="#F1F5F9" stroke-width="3.5"></circle>
-                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="76 94.2" data-arc="76 94.2" stroke-linecap="round"></circle>
-                    </svg>
-                    <span class="absolute font-headline text-headline-sm text-on-surface tabular-nums" data-count-to="812.5" data-decimals="1">812,5</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
-                    <div class="flex flex-col leading-tight">
-                      <span class="font-label text-label-sm text-on-surface tabular-nums">Skor IRT</span>
-                      <span class="font-body text-[11px] text-on-surface-variant">Terakhir</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex flex-col items-center gap-2.5">
-                  <div class="relative w-24 h-24 flex items-center justify-center">
-                    <svg class="w-24 h-24 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                      <circle cx="18" cy="18" r="15" fill="none" stroke="#F1F5F9" stroke-width="3.5"></circle>
-                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#4A6BB5" stroke-width="3.5" stroke-dasharray="86 94.2" data-arc="86 94.2" stroke-linecap="round"></circle>
-                    </svg>
-                    <span class="absolute font-headline text-headline-sm text-on-surface tabular-nums" data-count-to="92" data-suffix="%">92%</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
-                    <div class="flex flex-col leading-tight">
-                      <span class="font-label text-label-sm text-on-surface tabular-nums">11/12</span>
-                      <span class="font-body text-[11px] text-on-surface-variant">Hadir Ujian</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex flex-col items-center gap-2.5">
-                  <div class="relative w-24 h-24 flex items-center justify-center">
-                    <svg class="w-24 h-24 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                      <circle cx="18" cy="18" r="15" fill="none" stroke="#F1F5F9" stroke-width="3.5"></circle>
-                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#BA1A1A" stroke-width="3.5" stroke-dasharray="20 94.2" data-arc="20 94.2" stroke-linecap="round"></circle>
-                    </svg>
-                    <span class="absolute font-headline text-headline-sm text-on-surface tabular-nums" data-count-to="3">3</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-3 h-3 rounded-full bg-error shrink-0" aria-hidden="true"></span>
-                    <div class="flex flex-col leading-tight">
-                      <span class="font-label text-label-sm text-on-surface tabular-nums">3/14</span>
-                      <span class="font-body text-[11px] text-on-surface-variant">Tersisa</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
           </div>
 
-          <!-- Right Column (4 cols): Student Identity Card & Tata Tertib Ujian CBT -->
-          <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
-            <!-- Student Identity Card -->
-            <section aria-label="Profil Siswa" class="bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-card overflow-hidden animate-fade-up-delay-1">
+          <!-- Right Column (4 cols): Profil Siswa, Progres & Kehadiran Try Out, & Tata Tertib Ujian CBT -->
+          <div class="xl:col-span-4 flex flex-col gap-gutter-lg self-stretch">
+            <!-- Top-Right Card: Student Identity Card -->
+            <section aria-label="Profil Siswa" class="relative bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-card overflow-hidden animate-fade-up-delay-1">
+              <a href="../sunting_profil_siswa/code.html" class="absolute top-3.5 right-3.5 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface hover:bg-primary-container hover:text-on-primary-container font-label text-label-sm transition-colors z-10" aria-label="Sunting Profil Siswa" title="Sunting Profil">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+                <span>Sunting</span>
+              </a>
               <div class="p-gutter-lg flex flex-col items-center text-center gap-3">
                 <div class="relative">
                   <img src="images/image_1.png" alt="Foto Profil Raka Pratama" class="w-20 h-20 rounded-full object-cover border-4 border-surface-container-low shadow-xs">
@@ -684,31 +611,120 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </section>
 
-            <!-- TATA TERTIB UJIAN CBT -->
-            <section aria-label="Tata Tertib Ujian CBT" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg shadow-card animate-fade-up-delay-2 flex flex-col gap-gutter-md">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">gpp_maybe</span>
-                <h2 class="font-headline text-title-md text-on-surface uppercase tracking-wide" data-design-text-token="title-md">TATA TERTIB UJIAN CBT</h2>
+            <!-- Middle-Right Card: 4 Larger Circular Progress Donuts -->
+            <section aria-label="Ringkasan Progres Try Out" class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg shadow-card hover:shadow-card-hover transition-all duration-200 animate-fade-up-delay-1 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Progres &amp; Kehadiran Try Out</h2>
+                <a href="../examination_result/code.html" class="font-label text-label-sm text-primary hover:underline shrink-0" data-design-text-token="label-sm">Lihat Riwayat</a>
               </div>
 
-              <ul class="flex flex-col gap-3 font-body text-body-sm text-on-surface-variant">
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                  <span>Wajib menggunakan perangkat komputer atau laptop di lab sekolah.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                  <span>Dilarang membuka tab browser lain atau keluar dari mode layar penuh.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                  <span>Jawaban tersimpan otomatis ke server secara realtime setiap pergantian butir soal.</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
-                  <span>Pastikan memasukkan token resmi yang dibagikan oleh Pengawas Ruangan.</span>
-                </li>
-              </ul>
+              <div class="grid grid-cols-2 gap-gutter-md pt-1">
+                <div class="flex flex-col items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/50">
+                  <div class="relative w-28 h-28 flex items-center justify-center">
+                    <svg class="w-28 h-28 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="#E2E8F0" stroke-width="4"></circle>
+                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="74 94.2" data-arc="74 94.2" stroke-linecap="round"></circle>
+                    </svg>
+                    <span class="absolute font-headline text-headline-sm text-on-surface tabular-nums" data-count-to="11">11</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col leading-tight">
+                      <span class="font-label text-label-sm text-on-surface tabular-nums">11/14</span>
+                      <span class="font-body text-[11px] text-on-surface-variant">Selesai</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/50">
+                  <div class="relative w-28 h-28 flex items-center justify-center">
+                    <svg class="w-28 h-28 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="#E2E8F0" stroke-width="4"></circle>
+                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="76 94.2" data-arc="76 94.2" stroke-linecap="round"></circle>
+                    </svg>
+                    <span class="absolute font-headline text-title-lg text-on-surface tabular-nums" data-count-to="812.5" data-decimals="1">812,5</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-warning shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col leading-tight">
+                      <span class="font-label text-label-sm text-on-surface tabular-nums">Skor IRT</span>
+                      <span class="font-body text-[11px] text-on-surface-variant">Terakhir</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/50">
+                  <div class="relative w-28 h-28 flex items-center justify-center">
+                    <svg class="w-28 h-28 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="#E2E8F0" stroke-width="4"></circle>
+                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#4A6BB5" stroke-width="4" stroke-dasharray="86 94.2" data-arc="86 94.2" stroke-linecap="round"></circle>
+                    </svg>
+                    <span class="absolute font-headline text-headline-sm text-on-surface tabular-nums" data-count-to="92" data-suffix="%">92%</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col leading-tight">
+                      <span class="font-label text-label-sm text-on-surface tabular-nums">11/12</span>
+                      <span class="font-body text-[11px] text-on-surface-variant">Hadir Ujian</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center gap-2.5 p-2 rounded-xl bg-surface-container-low/50">
+                  <div class="relative w-28 h-28 flex items-center justify-center">
+                    <svg class="w-28 h-28 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+                      <circle cx="18" cy="18" r="15" fill="none" stroke="#E2E8F0" stroke-width="4"></circle>
+                      <circle class="donut-arc transition-all duration-700 ease-out" cx="18" cy="18" r="15" fill="none" stroke="#BA1A1A" stroke-width="4" stroke-dasharray="20 94.2" data-arc="20 94.2" stroke-linecap="round"></circle>
+                    </svg>
+                    <span class="absolute font-headline text-headline-sm text-on-surface tabular-nums" data-count-to="3">3</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-error shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col leading-tight">
+                      <span class="font-label text-label-sm text-on-surface tabular-nums">3/14</span>
+                      <span class="font-body text-[11px] text-on-surface-variant">Tersisa</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TATA TERTIB UJIAN CBT (Memanjang ke bawah) -->
+            <section aria-label="Tata Tertib Ujian CBT" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-2xl p-gutter-lg shadow-card animate-fade-up-delay-2 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-2 pb-2 border-b border-outline-variant">
+                  <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">gpp_maybe</span>
+                  <h2 class="font-headline text-title-md text-on-surface uppercase tracking-wide" data-design-text-token="title-md">TATA TERTIB UJIAN CBT</h2>
+                </div>
+
+                <ul class="flex flex-col gap-4 font-body text-body-sm text-on-surface-variant">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
+                    <span>Wajib menggunakan perangkat komputer atau laptop di lab sekolah.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
+                    <span>Dilarang membuka tab browser lain atau keluar dari mode layar penuh.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
+                    <span>Jawaban tersimpan otomatis ke server secara realtime setiap pergantian butir soal.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
+                    <span>Pastikan memasukkan token resmi yang dibagikan oleh Pengawas Ruangan.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" aria-hidden="true"></span>
+                    <span>Segera laporkan kepada Pengawas jika terjadi kendala teknis atau soal tidak terbaca.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl bg-surface-container-low border border-outline-variant p-3.5 flex items-center gap-2.5 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">verified_user</span>
+                <span class="font-body text-[12px] leading-snug">Sistem memantau integritas sesi secara otomatis selama ujian berlangsung.</span>
+              </div>
             </section>
           </div>
         </div>
@@ -721,12 +737,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var sidebar = document.getElementById('app-sidebar');
       var backdrop = document.getElementById('sidebar-backdrop');
       if (window.innerWidth >= 1024) {
-        sidebar.classList.toggle('sidebar-collapsed');
+        var isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+        try { localStorage.setItem('sinau_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
       } else {
         sidebar.classList.toggle('-translate-x-full');
         if (backdrop) backdrop.classList.toggle('hidden');
       }
     }
+    (function () {
+      try {
+        if (window.innerWidth >= 1024 && localStorage.getItem('sinau_sidebar_collapsed') === '1') {
+          var sb = document.getElementById('app-sidebar');
+          if (sb) sb.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {}
+    })();
 
     function validateInlineToken(e) {
       var input = document.getElementById('inline-exam-token');
