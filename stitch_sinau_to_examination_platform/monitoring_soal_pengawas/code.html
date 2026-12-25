@@ -281,121 +281,255 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Page Heading -->
         <section aria-label="Header Monitoring" class="flex flex-col gap-1.5 animate-fade-up">
           <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[11px] uppercase tracking-wider self-start">Live Monitoring Board</span>
-          
-          
         </section>
 
-        <!-- Sessions Table Card (Bold Borders matching AdminScheduleTable) -->
-        <section aria-label="Daftar Jadwal Ujian dan Sesi Pengawasan" class="bg-surface-container-lowest border-2 border-outline rounded-xl overflow-hidden shadow-card animate-fade-up-delay-1">
-          <div class="px-5 py-4 border-b-2 border-outline bg-surface-container-lowest flex flex-wrap items-center justify-between gap-3">
+        <!-- Sessions List Card -->
+        <section aria-label="Daftar Jadwal Ujian dan Sesi Pengawasan" class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-card animate-fade-up-delay-1">
+          <!-- Card Header -->
+          <div class="px-5 py-4 border-b border-outline-variant bg-surface-container-lowest flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
               <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">monitoring</span>
-              <h3 class="font-headline text-title-md text-on-surface">Daftar Jadwal Ujian &amp; Sesi Pengawasan</h3>
+              <h2 class="font-headline text-title-md text-on-surface">Daftar Jadwal Ujian &amp; Sesi Pengawasan</h2>
+              <span id="session-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/70 text-on-primary-container font-label text-[11px]">10 Sesi</span>
             </div>
-            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline font-label text-label-sm text-on-surface">3 Sesi Pengawasan</span>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="relative">
+                <select id="filter-status" onchange="applySessionFilters(1)" aria-label="Filter status sesi" class="appearance-none rounded-lg border border-outline-variant bg-surface-container-lowest pl-3 pr-8 py-1.5 font-label text-[12.5px] text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+                  <option value="all">Semua Status</option>
+                  <option value="BERLANGSUNG">Berlangsung</option>
+                  <option value="COMPLETED">Completed</option>
+                  <option value="SCHEDULED">Scheduled</option>
+                </select>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" aria-hidden="true">keyboard_arrow_down</span>
+              </div>
+
+              <div class="relative">
+                <select id="filter-mapel" onchange="applySessionFilters(1)" aria-label="Filter mata pelajaran" class="appearance-none rounded-lg border border-outline-variant bg-surface-container-lowest pl-3 pr-8 py-1.5 font-label text-[12.5px] text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+                  <option value="all">Semua Mapel</option>
+                  <option value="IPA">Ilmu Pengetahuan Alam (IPA)</option>
+                  <option value="MTK">Matematika (MTK)</option>
+                  <option value="IPS">Ilmu Pengetahuan Sosial (IPS)</option>
+                  <option value="PPKN">PPKN</option>
+                  <option value="BIN">Bahasa Indonesia (BIN)</option>
+                  <option value="BIG">Bahasa Inggris (BIG)</option>
+                  <option value="BIJ">Bahasa Jawa (BIJ)</option>
+                </select>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" aria-hidden="true">keyboard_arrow_down</span>
+              </div>
+            </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b-2 border-outline bg-surface-container-low">
-                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface text-center w-12 whitespace-nowrap">No</th>
-                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Jadwal Ujian &amp; Token</th>
-                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Mata Pelajaran</th>
-                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Tanggal &amp; Waktu</th>
-                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface">Ruang &amp; Pengawas</th>
-                  <th scope="col" class="px-3 py-3 border-r-2 border-outline font-headline text-[11px] uppercase tracking-wider text-on-surface whitespace-nowrap">Status</th>
-                  <th scope="col" class="px-3 py-3 text-center font-headline text-[11px] uppercase tracking-wider text-on-surface whitespace-nowrap">Aksi</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y-2 divide-outline">
-                <!-- Row 1 -->
-                <tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors">
-                  <td class="px-3 py-3 border-r-2 border-outline text-center font-mono text-[12px] font-semibold text-on-surface-variant whitespace-nowrap">1</td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <div class="font-headline font-bold text-[13px] text-on-surface">Susulan IPA – Tasya</div>
-                    <div class="mt-1">
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/70 text-on-primary-container font-mono text-[11px]">Token: EIT9UG</span>
-                    </div>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label text-[11px]">Ilmu Pengetahuan Alam (IPA)</span>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <div class="font-mono text-[11.5px] text-on-surface">08 Dec 2026 • 12:00–13:30 WIB</div>
-                    <div class="font-body text-[11px] text-on-surface-variant">Durasi: 90 menit</div>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-low border border-outline font-label text-[11.5px] text-on-surface">Ruang 2: Gita Ayu Pradira, M.Pd., Gr.</span>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline whitespace-nowrap">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
-                  </td>
-                  <td class="px-3 py-3 text-center whitespace-nowrap">
-                    <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-colors" aria-label="Buka Live Monitoring" title="Buka Live Monitoring" data-tooltip="Buka Live Monitoring"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span></a>
-                  </td>
-                </tr>
+          <!-- Session List -->
+          <div id="monitoring-session-list" class="divide-y divide-outline-variant"></div>
 
-                <!-- Row 2 -->
-                <tr class="bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
-                  <td class="px-3 py-3 border-r-2 border-outline text-center font-mono text-[12px] font-semibold text-on-surface-variant whitespace-nowrap">2</td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <div class="font-headline font-bold text-[13px] text-on-surface">Susulan Matematika – Alvaro</div>
-                    <div class="mt-1">
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/70 text-on-primary-container font-mono text-[11px]">Token: LAXZAJ</span>
-                    </div>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label text-[11px]">Matematika (MTK)</span>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <div class="font-mono text-[11.5px] text-on-surface">07 Dec 2026 • 07:45–09:45 WIB</div>
-                    <div class="font-body text-[11px] text-on-surface-variant">Durasi: 120 menit</div>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline font-label text-[11.5px] text-on-surface">Ruang 2: Fadhila Yudhi H, S.Pd., Gr.</span>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline whitespace-nowrap">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-outline font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
-                  </td>
-                  <td class="px-3 py-3 text-center whitespace-nowrap">
-                    <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-lowest text-primary border border-primary/40 shadow-xs hover:bg-primary-container/30 transition-colors" aria-label="Buka Live Monitoring" title="Buka Live Monitoring" data-tooltip="Buka Live Monitoring"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span></a>
-                  </td>
-                </tr>
-
-                <!-- Row 3 -->
-                <tr class="bg-surface-container-lowest hover:bg-surface-container-low/70 transition-colors">
-                  <td class="px-3 py-3 border-r-2 border-outline text-center font-mono text-[12px] font-semibold text-on-surface-variant whitespace-nowrap">3</td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <div class="font-headline font-bold text-[13px] text-on-surface">Susulan IPS Abyan</div>
-                    <div class="mt-1">
-                      <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container/70 text-on-primary-container font-mono text-[11px]">Token: I8B7VR</span>
-                    </div>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label text-[11px]">Ilmu Pengetahuan Sosial (IPS)</span>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <div class="font-mono text-[11.5px] text-on-surface">07 Dec 2026 • 07:49–09:19 WIB</div>
-                    <div class="font-body text-[11px] text-on-surface-variant">Durasi: 90 menit</div>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-surface-container-low border border-outline font-label text-[11.5px] text-on-surface">Ruang 3: Amarudin Annas, M.Pd., Gr.</span>
-                  </td>
-                  <td class="px-3 py-3 border-r-2 border-outline whitespace-nowrap">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline font-label text-[11px] uppercase text-on-surface-variant">Completed</span>
-                  </td>
-                  <td class="px-3 py-3 text-center whitespace-nowrap">
-                    <a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-colors" aria-label="Buka Live Monitoring" title="Buka Live Monitoring" data-tooltip="Buka Live Monitoring"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span></a>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- Pagination Footer -->
+          <div class="px-5 py-3.5 border-t border-outline-variant bg-surface-container-lowest flex flex-wrap items-center justify-between gap-3">
+            <span id="pagination-info" class="font-body text-[12.5px] text-on-surface-variant">Menampilkan 1–5 dari 10 sesi</span>
+            <div id="pagination-controls" class="flex items-center gap-1.5"></div>
           </div>
         </section>
       </main>
     </div>
   </div>
+
+  <script>
+    var monitoringSessions = [
+      {
+        title: 'Try Out IPA – Kelas IX A',
+        status: 'BERLANGSUNG',
+        token: 'QZN3DF',
+        mapelCode: 'IPA',
+        mapel: 'Ilmu Pengetahuan Alam (IPA)',
+        tanggal: '23 Dec 2026',
+        pukul: '13:16 - 14:46 WIB (90 menit)',
+        pengawas: 'Ruang 1: Gita Ayu Pradira, M.Pd., Gr.'
+      },
+      {
+        title: 'Susulan IPA – Tasya',
+        status: 'COMPLETED',
+        token: 'EIT9UG',
+        mapelCode: 'IPA',
+        mapel: 'Ilmu Pengetahuan Alam (IPA)',
+        tanggal: '08 Dec 2026',
+        pukul: '12:00 - 13:30 WIB (90 menit)',
+        pengawas: 'Ruang 2: Gita Ayu Pradira, M.Pd., Gr.'
+      },
+      {
+        title: 'Susulan Matematika – Alvaro',
+        status: 'COMPLETED',
+        token: 'LAXZAJ',
+        mapelCode: 'MTK',
+        mapel: 'Matematika (MTK)',
+        tanggal: '07 Dec 2026',
+        pukul: '07:45 - 09:45 WIB (120 menit)',
+        pengawas: 'Ruang 2: Fadhila Yudhi H, S.Pd., Gr.'
+      },
+      {
+        title: 'Susulan IPS – Abyan',
+        status: 'SCHEDULED',
+        token: 'I8B7VR',
+        mapelCode: 'IPS',
+        mapel: 'Ilmu Pengetahuan Sosial (IPS)',
+        tanggal: '07 Dec 2026',
+        pukul: '07:49 - 09:19 WIB (90 menit)',
+        pengawas: 'Ruang 3: Amarudin Annas, M.Pd., Gr.'
+      },
+      {
+        title: 'Susulan PPKN – Alvaro',
+        status: 'COMPLETED',
+        token: 'DLCPCZ',
+        mapelCode: 'PPKN',
+        mapel: 'Pendidikan Pancasila & Kewarganegaraan (PPKN)',
+        tanggal: '07 Dec 2026',
+        pukul: '08:55 - 10:25 WIB (90 menit)',
+        pengawas: 'Ruang 2: Gita Ayu Pradira, M.Pd., Gr.'
+      },
+      {
+        title: 'Try Out Akbar #04 – Bahasa Indonesia IX',
+        status: 'COMPLETED',
+        token: 'BIN404',
+        mapelCode: 'BIN',
+        mapel: 'Bahasa Indonesia (BIN)',
+        tanggal: '06 Dec 2026',
+        pukul: '07:30 - 09:00 WIB (90 menit)',
+        pengawas: 'Ruang 1: Sari Wulandari, S.Pd.'
+      },
+      {
+        title: 'Try Out Akbar #04 – Bahasa Inggris IX',
+        status: 'COMPLETED',
+        token: 'BIG902',
+        mapelCode: 'BIG',
+        mapel: 'Bahasa Inggris (BIG)',
+        tanggal: '06 Dec 2026',
+        pukul: '09:30 - 11:00 WIB (90 menit)',
+        pengawas: 'Ruang 4: Ahmad Fauzan, M.Pd.'
+      },
+      {
+        title: 'Try Out Bahasa Jawa – Kelas IX B',
+        status: 'SCHEDULED',
+        token: 'BIJ318',
+        mapelCode: 'BIJ',
+        mapel: 'Bahasa Jawa (BIJ)',
+        tanggal: '24 Dec 2026',
+        pukul: '07:30 - 09:00 WIB (90 menit)',
+        pengawas: 'Ruang 5: Sari Wulandari, S.Pd.'
+      },
+      {
+        title: 'Try Out Matematika – Kelas IX C',
+        status: 'SCHEDULED',
+        token: 'MTK512',
+        mapelCode: 'MTK',
+        mapel: 'Matematika (MTK)',
+        tanggal: '24 Dec 2026',
+        pukul: '09:30 - 11:30 WIB (120 menit)',
+        pengawas: 'Ruang 2: Fadhila Yudhi H, S.Pd., Gr.'
+      },
+      {
+        title: 'Susulan IPS – Kelas VIII A',
+        status: 'COMPLETED',
+        token: 'IPS881',
+        mapelCode: 'IPS',
+        mapel: 'Ilmu Pengetahuan Sosial (IPS)',
+        tanggal: '05 Dec 2026',
+        pukul: '10:00 - 11:30 WIB (90 menit)',
+        pengawas: 'Ruang 3: Amarudin Annas, M.Pd., Gr.'
+      }
+    ];
+
+    var currentPage = 1;
+    var pageSize = 5;
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'BERLANGSUNG') {
+        return '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-[10.5px] font-semibold uppercase tracking-wide"><span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>BERLANGSUNG</span>';
+      }
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label text-[10.5px] font-semibold uppercase tracking-wide text-on-surface-variant">' + status + '</span>';
+    }
+
+    function applySessionFilters(page) {
+      currentPage = page || 1;
+      var statusFilter = document.getElementById('filter-status').value;
+      var mapelFilter = document.getElementById('filter-mapel').value;
+
+      var filtered = monitoringSessions.filter(function (s) {
+        var matchStatus = (statusFilter === 'all' || s.status === statusFilter);
+        var matchMapel = (mapelFilter === 'all' || s.mapelCode === mapelFilter);
+        return matchStatus && matchMapel;
+      });
+
+      var total = filtered.length;
+      var totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      var startIdx = (currentPage - 1) * pageSize;
+      var pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+      document.getElementById('session-count-badge').textContent = total + ' Sesi';
+
+      var listEl = document.getElementById('monitoring-session-list');
+      if (total === 0) {
+        listEl.innerHTML = '<div class="px-5 py-10 text-center font-body text-body-sm text-on-surface-variant">Tidak ada jadwal ujian atau sesi pengawasan yang sesuai filter.</div>';
+        document.getElementById('pagination-info').textContent = 'Menampilkan 0 dari 0 sesi';
+      } else {
+        listEl.innerHTML = pageItems.map(function (item, idx) {
+          var num = startIdx + idx + 1;
+          var rowBg = idx % 2 === 1 ? 'bg-surface-container-low/50' : 'bg-surface-container-lowest';
+          return (
+            '<div class="px-5 py-4 ' + rowBg + ' hover:bg-surface-container-low/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+              '<div class="flex items-start gap-3.5 min-w-0">' +
+                '<span class="w-7 h-7 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-mono text-[12px] font-semibold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">' + num + '</span>' +
+                '<div class="flex flex-col gap-1 min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    getStatusBadgeHtml(item.status) +
+                    '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-[11px]">Token: ' + item.token + '</span>' +
+                  '</div>' +
+                  '<h3 class="font-headline font-bold text-[14.5px] text-on-surface">' + item.title + '</h3>' +
+                  '<p class="font-body text-[12.5px] text-on-surface-variant leading-relaxed">' +
+                    'Mapel: <strong class="font-medium text-on-surface">' + item.mapel + '</strong> • Tanggal: <strong class="font-medium text-on-surface">' + item.tanggal + '</strong> • Pukul: <strong class="font-medium text-on-surface tabular-nums">' + item.pukul + '</strong>' +
+                  '</p>' +
+                  '<div class="flex flex-wrap items-center gap-1.5 mt-0.5">' +
+                    '<span class="font-body text-[12px] text-on-surface-variant">Pengawas:</span>' +
+                    '<span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-container/40 border border-outline-variant font-label text-[11.5px] text-on-surface-variant">' + item.pengawas + '</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<a href="../live_monitoring_detail/code.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-hover font-label text-[12.5px] shadow-xs transition-colors whitespace-nowrap shrink-0">' +
+                '<span class="material-symbols-outlined text-[17px] shrink-0" aria-hidden="true">monitoring</span>' +
+                '<span>Buka Live Monitoring</span>' +
+              '</a>' +
+            '</div>'
+          );
+        }).join('');
+        document.getElementById('pagination-info').textContent = 'Menampilkan ' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' dari ' + total + ' sesi';
+      }
+
+      var ctrlEl = document.getElementById('pagination-controls');
+      var prevDisabled = currentPage <= 1;
+      var nextDisabled = currentPage >= totalPages;
+      var html = '<button type="button" ' + (prevDisabled ? 'disabled ' : 'onclick="applySessionFilters(' + (currentPage - 1) + ')" ') +
+        'class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-outline-variant font-label text-[12px] ' +
+        (prevDisabled ? 'text-on-surface-variant/50 cursor-not-allowed bg-surface-container-lowest' : 'text-on-surface hover:bg-surface-container-low bg-surface-container-lowest') +
+        '">&lsaquo; Sebelumnya</button>';
+
+      for (var p = 1; p <= totalPages; p++) {
+        var active = p === currentPage;
+        html += '<button type="button" onclick="applySessionFilters(' + p + ')" class="w-8 h-8 rounded-lg font-label text-[12px] flex items-center justify-center transition-colors ' +
+          (active ? 'bg-primary text-on-primary font-semibold' : 'text-on-surface hover:bg-surface-container-low border border-transparent hover:border-outline-variant') +
+          '">' + p + '</button>';
+      }
+
+      html += '<button type="button" ' + (nextDisabled ? 'disabled ' : 'onclick="applySessionFilters(' + (currentPage + 1) + ')" ') +
+        'class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-outline-variant font-label text-[12px] ' +
+        (nextDisabled ? 'text-on-surface-variant/50 cursor-not-allowed bg-surface-container-lowest' : 'text-on-surface hover:bg-surface-container-low bg-surface-container-lowest') +
+        '">Berikutnya &rsaquo;</button>';
+      ctrlEl.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      applySessionFilters(1);
+    });
+  </script>
 
   <script>
     function toggleSidebar() {
