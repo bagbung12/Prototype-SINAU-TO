@@ -699,42 +699,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </section>
 
           <!-- Akses Cepat Modul Utama -->
-          <section aria-label="Akses Cepat Modul Utama" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-card flex flex-col justify-between gap-gutter-md">
-            <div class="flex flex-col gap-3">
-              <div class="flex flex-col gap-0.5">
-                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Akses Cepat Modul Utama</h2>
-                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pintasan cepat pengelolaan soal, jadwal, dan analitik ujian</p>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <a href="../manajemen_soal/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
-                  <div class="min-w-0 flex flex-col">
-                    <span class="font-title text-label-md text-on-surface">Manajemen Soal</span>
-                    <span class="font-body text-label-sm text-on-surface-variant">Paket &amp; Butir Soal</span>
-                  </div>
-                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
-                </a>
-                <a href="../manajemen_jadwal_ujian/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
-                  <div class="min-w-0 flex flex-col">
-                    <span class="font-title text-label-md text-on-surface">Jadwal Ujian</span>
-                    <span class="font-body text-label-sm text-on-surface-variant">Atur Token &amp; Waktu</span>
-                  </div>
-                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
-                </a>
-                <a href="../monitoring_soal_pengawas/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
-                  <div class="min-w-0 flex flex-col">
-                    <span class="font-title text-label-md text-on-surface">Live Monitor</span>
-                    <span class="font-body text-label-sm text-on-surface-variant">Pantau Realtime</span>
-                  </div>
-                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
-                </a>
-                <a href="../hasil_analitik/code.html" class="rounded-lg border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-3.5 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
-                  <div class="min-w-0 flex flex-col">
-                    <span class="font-title text-label-md text-on-surface">Rekap Nilai</span>
-                    <span class="font-body text-label-sm text-on-surface-variant">Analisis Soal &amp; Excel</span>
-                  </div>
-                  <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">arrow_forward</span>
-                </a>
-              </div>
+          <section aria-label="Akses Cepat Modul Utama" class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-card flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Akses Cepat Modul Utama</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pintasan cepat pengelolaan soal, jadwal, dan analitik ujian</p>
+            </div>
+            <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 sm:grid-rows-2 gap-3 pt-1">
+              <a href="../manajemen_soal/code.html" class="group h-full rounded-xl border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-4 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+                <div class="min-w-0 flex flex-col gap-0.5">
+                  <span class="font-title text-label-lg text-on-surface">Manajemen Soal</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Paket &amp; Butir Soal</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../manajemen_jadwal_ujian/code.html" class="group h-full rounded-xl border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-4 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+                <div class="min-w-0 flex flex-col gap-0.5">
+                  <span class="font-title text-label-lg text-on-surface">Jadwal Ujian</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Atur Token &amp; Waktu</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../monitoring_soal_pengawas/code.html" class="group h-full rounded-xl border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-4 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+                <div class="min-w-0 flex flex-col gap-0.5">
+                  <span class="font-title text-label-lg text-on-surface">Live Monitor</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Pantau Realtime</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../hasil_analitik/code.html" class="group h-full rounded-xl border border-outline-variant bg-surface-container-low/50 hover:bg-primary-container/40 hover:border-primary/40 p-4 flex items-center justify-between gap-2.5 transition-colors duration-state-change">
+                <div class="min-w-0 flex flex-col gap-0.5">
+                  <span class="font-title text-label-lg text-on-surface">Rekap Nilai</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Analisis Soal &amp; Excel</span>
+                </div>
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
           </section>
         </div>
