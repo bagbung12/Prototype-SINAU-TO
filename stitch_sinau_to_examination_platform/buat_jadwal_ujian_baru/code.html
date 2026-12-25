@@ -151,8 +151,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-surface text-on-surface font-body antialiased bg-surface-soft">
   <!-- Background Screen (AdminSchedule.html) -->
-  <div class="min-h-[1024px] flex flex-col lg:flex-row pointer-events-none select-none" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
-    <aside class="hidden lg:flex w-64 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex-col justify-between shrink-0 bg-sidebar-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-screen flex flex-col lg:flex-row pointer-events-none select-none" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-64 min-h-screen bg-surface-container-lowest border-r border-outline-variant flex-col justify-between shrink-0 bg-sidebar-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex flex-col gap-gutter-lg p-gutter-lg">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-gutter-sm">
@@ -214,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </header>
 
-      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg opacity-50">
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl w-full flex flex-col gap-gutter-lg opacity-50">
         <div class="flex items-center justify-end">
           <div class="inline-flex items-center rounded-lg border border-outline-variant bg-surface-container-lowest p-1">
             <span class="px-3 py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm">Tampilan Mingguan</span>

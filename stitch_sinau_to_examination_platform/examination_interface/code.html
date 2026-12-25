@@ -149,7 +149,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col bg-surface-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col bg-surface-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
   <!-- Distraction-Free Exam Header -->
   <header class="h-16 bg-surface-container-lowest border-b border-outline-variant shadow-xs px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-30">
     <div class="flex items-center gap-3 min-w-0">
@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </header>
 
   <!-- Main Exam Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-md lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+  <main class="flex-1 w-full p-gutter-md lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
     <!-- Question Area (8 cols) -->
     <section aria-label="Area Soal Ujian" class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl shadow-card animate-fade-up flex flex-col gap-gutter-lg">
       <!-- Question Header & Stabilo Toolbar -->
