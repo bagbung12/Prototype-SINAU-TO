@@ -286,9 +286,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button type="button" class="inline-flex items-center justify-center h-9 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 rounded-lg shrink-0" aria-label="Unduh Template Excel" title="Unduh Template Excel" data-tooltip="Unduh Template Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span></button>
-            <button type="button" class="inline-flex items-center justify-center h-9 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 rounded-lg shrink-0" aria-label="Unggah Denah Excel" title="Unggah Denah Excel" data-tooltip="Unggah Denah Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span></button>
-            <button type="button" class="inline-flex items-center justify-center h-9 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-all duration-200 w-9 rounded-lg shrink-0" aria-label="Susun Kursi Otomatis" title="Susun Kursi Otomatis" data-tooltip="Susun Kursi Otomatis"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome_mosaic</span></button>
+            <button type="button" onclick="downloadDenahTemplate()" class="inline-flex items-center justify-center h-9 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 rounded-lg shrink-0" aria-label="Unduh Template Excel" title="Unduh Template Excel" data-tooltip="Unduh Template Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span></button>
+            <button type="button" onclick="openImportDenahModal()" class="inline-flex items-center justify-center h-9 rounded-md border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change w-9 rounded-lg shrink-0" aria-label="Unggah Denah Excel" title="Unggah Denah Excel" data-tooltip="Unggah Denah Excel"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span></button>
+            <button type="button" onclick="autoArrangeSeats()" class="inline-flex items-center justify-center h-9 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover transition-all duration-200 w-9 rounded-lg shrink-0" aria-label="Susun Kursi Otomatis" title="Susun Kursi Otomatis" data-tooltip="Susun Kursi Otomatis"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome_mosaic</span></button>
           </div>
         </section>
 
@@ -544,6 +544,128 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
+  <!-- Toast Notification -->
+  <div id="denah-toast" hidden role="status" class="fixed bottom-5 right-5 z-50 rounded-lg bg-on-surface text-surface-container-lowest px-4 py-2.5 shadow-float flex items-center gap-2 font-label text-label-sm">
+    <span class="material-symbols-outlined text-[18px] text-success-container" aria-hidden="true">check_circle</span>
+    <span id="denah-toast-text">Denah duduk berhasil diperbarui.</span>
+  </div>
+
+  <!-- Import & Ekspor Denah Duduk Modal -->
+  <div id="import-denah-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/50 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-labelledby="import-denah-title" onclick="if(event.target===this) closeImportDenahModal()">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-float w-full max-w-2xl p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto animate-scale-in">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <h3 id="import-denah-title" class="font-headline text-title-lg text-on-surface">Import &amp; Ekspor Denah Duduk Ruang 5</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Unggah berkas Excel (.xlsx atau .xls) atau ekspor daftar kursi</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeImportDenahModal()" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" aria-label="Tutup modal" title="Tutup">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Petunjuk Pengisian Template -->
+      <div class="rounded-lg bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-headline font-bold text-label-md text-on-surface">Petunjuk Pengisian Template:</span>
+          <button type="button" onclick="downloadDenahTemplate()" class="inline-flex items-center gap-1.5 font-label text-label-sm text-primary hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Unduh Template Excel</span>
+          </button>
+        </div>
+        <ul class="font-body text-body-sm text-on-surface-variant space-y-1">
+          <li>• Kolom wajib: <strong class="font-semibold text-on-surface">No. Kursi (1–25)</strong>, <strong class="font-semibold text-on-surface">Posisi (Baris, Kolom)</strong>, <strong class="font-semibold text-on-surface">NISN</strong>, <strong class="font-semibold text-on-surface">Nama Lengkap Siswa</strong>, dan <strong class="font-semibold text-on-surface">Kelas</strong>.</li>
+          <li>• Kosongkan kolom <strong class="font-semibold text-on-surface">NISN</strong> dan <strong class="font-semibold text-on-surface">Nama Siswa</strong> untuk menandai kursi tersebut sebagai <strong class="font-semibold text-on-surface">Kursi Kosong</strong>.</li>
+        </ul>
+      </div>
+
+      <!-- Pilih Berkas Excel -->
+      <div class="flex flex-col gap-1.5">
+        <label for="denah-excel-input" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Pilih Berkas Excel:</label>
+        <div class="flex items-center gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2">
+          <input id="denah-excel-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleDenahFileChange(this)">
+          <button type="button" onclick="document.getElementById('denah-excel-input').click()" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover transition-colors shrink-0">
+            Pilih File
+          </button>
+          <span id="denah-file-name" class="font-body text-body-sm text-on-surface truncate">Denah_Ruang_5_SMP_Labschool.xlsx</span>
+        </div>
+        <p class="font-body text-label-sm text-on-surface-variant">Format didukung: Microsoft Excel .xlsx atau .xls (Maks. 5MB)</p>
+      </div>
+
+      <!-- Tabel Pratinjau Data Denah -->
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Tabel Pratinjau Data Denah (25 Kursi):</span>
+          <span id="denah-preview-summary" class="font-body text-label-sm text-on-surface-variant">23 Terisi • 2 Kosong</span>
+        </div>
+        <div class="border border-outline-variant rounded-lg overflow-x-auto overflow-y-auto max-h-56">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 bg-surface-container-low border-b border-outline-variant z-10">
+              <tr>
+                <th scope="col" class="px-3 py-2 font-headline text-label-sm uppercase tracking-wider text-on-surface-variant whitespace-nowrap">No. Kursi</th>
+                <th scope="col" class="px-3 py-2 font-headline text-label-sm uppercase tracking-wider text-on-surface-variant whitespace-nowrap">Posisi</th>
+                <th scope="col" class="px-3 py-2 font-headline text-label-sm uppercase tracking-wider text-on-surface-variant whitespace-nowrap">NISN</th>
+                <th scope="col" class="px-3 py-2 font-headline text-label-sm uppercase tracking-wider text-on-surface-variant whitespace-nowrap">Nama Siswa</th>
+                <th scope="col" class="px-3 py-2 font-headline text-label-sm uppercase tracking-wider text-on-surface-variant whitespace-nowrap">Kelas</th>
+                <th scope="col" class="px-3 py-2 text-right font-headline text-label-sm uppercase tracking-wider text-on-surface-variant whitespace-nowrap">Status</th>
+              </tr>
+            </thead>
+            <tbody id="denah-preview-tbody" class="divide-y divide-outline-variant bg-surface-container-lowest text-body-sm">
+              <tr>
+                <td class="px-3 py-2 font-mono text-on-surface">1</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">B1, K1</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">131869183</td>
+                <td class="px-3 py-2 font-medium text-on-surface">Amadea Qisya Zhafrah</td>
+                <td class="px-3 py-2 text-on-surface-variant">VII A</td>
+                <td class="px-3 py-2 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Valid</span></td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-mono text-on-surface">2</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">B1, K2</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">131881708</td>
+                <td class="px-3 py-2 font-medium text-on-surface">Diffendria Adam Basuki</td>
+                <td class="px-3 py-2 text-on-surface-variant">VII A</td>
+                <td class="px-3 py-2 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Valid</span></td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-mono text-on-surface">3</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">B1, K3</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">132065566</td>
+                <td class="px-3 py-2 font-medium text-on-surface">Kayla Nareswari P.</td>
+                <td class="px-3 py-2 text-on-surface-variant">VII A</td>
+                <td class="px-3 py-2 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Valid</span></td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2 font-mono text-on-surface">24</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">B5, K4</td>
+                <td class="px-3 py-2 font-mono text-on-surface-variant">—</td>
+                <td class="px-3 py-2 italic text-on-surface-variant">Kursi Kosong</td>
+                <td class="px-3 py-2 text-on-surface-variant">—</td>
+                <td class="px-3 py-2 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">Kosong</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button type="button" onclick="closeImportDenahModal()" class="h-10 px-4 rounded-full border border-outline-variant bg-surface-container-lowest font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors">
+          Batal
+        </button>
+        <button type="button" onclick="applyImportedDenah()" class="h-10 px-5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover shadow-xs inline-flex items-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span>Simpan &amp; Terapkan Denah</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     function toggleSidebar() {
       var sidebar = document.getElementById('app-sidebar');
@@ -593,38 +715,145 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       { no: 25, name: null }
     ];
 
-    const grid = document.getElementById('seat-grid');
-    seats.forEach((s, idx) => {
-      const row = Math.floor(idx / 5) + 1;
-      const col = (idx % 5) + 1;
-      const card = document.createElement('div');
-      if (s.name) {
-        card.className = 'rounded-lg border border-outline-variant bg-surface-container-low/70 p-3 flex flex-col justify-between gap-2 hover:border-primary transition-colors duration-state-change';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary-container text-on-primary-container font-mono text-[11px] font-semibold tabular-nums">${s.no}</span>
-            <span class="font-mono text-[11px] text-on-surface-variant">B${row}, K${col}</span>
-          </div>
-          <div class="flex flex-col gap-0.5 min-w-0">
-            <span class="font-headline font-bold text-[12.5px] text-on-surface truncate" title="${s.name}">${s.name}</span>
-            <span class="font-mono text-[11px] text-on-surface-variant truncate">${s.nisn} &bull; ${s.kelas}</span>
-          </div>
-        `;
-      } else {
-        card.className = 'rounded-lg border border-dashed border-outline bg-surface-container-lowest p-3 flex flex-col justify-between gap-2';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-surface-container text-on-surface-variant font-mono text-[11px] font-semibold tabular-nums">${s.no}</span>
-            <span class="font-mono text-[11px] text-on-surface-variant">B${row}, K${col}</span>
-          </div>
-          <span class="font-body text-[12px] text-on-surface-variant italic">Kursi Kosong</span>
-        `;
+    function renderSeatGrid() {
+      const grid = document.getElementById('seat-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      seats.forEach((s, idx) => {
+        const row = Math.floor(idx / 5) + 1;
+        const col = (idx % 5) + 1;
+        const card = document.createElement('div');
+        if (s.name) {
+          card.className = 'rounded-lg border border-outline-variant bg-surface-container-low/70 p-3 flex flex-col justify-between gap-2 hover:border-primary transition-colors duration-state-change';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary-container text-on-primary-container font-mono text-[11px] font-semibold tabular-nums">${s.no}</span>
+              <span class="font-mono text-[11px] text-on-surface-variant">B${row}, K${col}</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-headline font-bold text-[12.5px] text-on-surface truncate" title="${s.name}">${s.name}</span>
+              <span class="font-mono text-[11px] text-on-surface-variant truncate">${s.nisn} &bull; ${s.kelas}</span>
+            </div>
+          `;
+        } else {
+          card.className = 'rounded-lg border border-dashed border-outline bg-surface-container-lowest p-3 flex flex-col justify-between gap-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-surface-container text-on-surface-variant font-mono text-[11px] font-semibold tabular-nums">${s.no}</span>
+              <span class="font-mono text-[11px] text-on-surface-variant">B${row}, K${col}</span>
+            </div>
+            <span class="font-body text-[12px] text-on-surface-variant italic">Kursi Kosong</span>
+          `;
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function renderDenahPreviewTable() {
+      const tbody = document.getElementById('denah-preview-tbody');
+      if (!tbody) return;
+      const filled = seats.filter((s) => Boolean(s.name)).length;
+      const empty = seats.length - filled;
+      const summary = document.getElementById('denah-preview-summary');
+      if (summary) summary.textContent = filled + ' Terisi \u2022 ' + empty + ' Kosong';
+
+      tbody.innerHTML = seats.map((s, idx) => {
+        const row = Math.floor(idx / 5) + 1;
+        const col = (idx % 5) + 1;
+        const pos = 'B' + row + ', K' + col;
+        if (s.name) {
+          return '<tr>' +
+            '<td class="px-3 py-2 font-mono text-on-surface">' + s.no + '</td>' +
+            '<td class="px-3 py-2 font-mono text-on-surface-variant">' + pos + '</td>' +
+            '<td class="px-3 py-2 font-mono text-on-surface-variant">' + s.nisn + '</td>' +
+            '<td class="px-3 py-2 font-medium text-on-surface">' + s.name + '</td>' +
+            '<td class="px-3 py-2 text-on-surface-variant">' + s.kelas + '</td>' +
+            '<td class="px-3 py-2 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Valid</span></td>' +
+          '</tr>';
+        }
+        return '<tr>' +
+          '<td class="px-3 py-2 font-mono text-on-surface">' + s.no + '</td>' +
+          '<td class="px-3 py-2 font-mono text-on-surface-variant">' + pos + '</td>' +
+          '<td class="px-3 py-2 font-mono text-on-surface-variant">\u2014</td>' +
+          '<td class="px-3 py-2 italic text-on-surface-variant">Kursi Kosong</td>' +
+          '<td class="px-3 py-2 text-on-surface-variant">\u2014</td>' +
+          '<td class="px-3 py-2 text-right"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-sm">Kosong</span></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function openImportDenahModal() {
+      renderDenahPreviewTable();
+      const modal = document.getElementById('import-denah-modal');
+      if (modal) modal.hidden = false;
+    }
+
+    function closeImportDenahModal() {
+      const modal = document.getElementById('import-denah-modal');
+      if (modal) modal.hidden = true;
+    }
+
+    function handleDenahFileChange(input) {
+      const label = document.getElementById('denah-file-name');
+      if (input && input.files && input.files[0] && label) {
+        label.textContent = input.files[0].name;
       }
-      grid.appendChild(card);
+    }
+
+    function showDenahToast(msg) {
+      const toast = document.getElementById('denah-toast');
+      const txt = document.getElementById('denah-toast-text');
+      if (!toast || !txt) return;
+      txt.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window.__denahToastTimer);
+      window.__denahToastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    function downloadDenahTemplate() {
+      const csvRows = ['No. Kursi,Posisi,NISN,Nama Lengkap Siswa,Kelas'];
+      seats.forEach((s, idx) => {
+        const row = Math.floor(idx / 5) + 1;
+        const col = (idx % 5) + 1;
+        csvRows.push([s.no, '"B' + row + ', K' + col + '"', s.nisn || '', '"' + (s.name || '') + '"', s.kelas || ''].join(','));
+      });
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Template_Denah_Ruang_5.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showDenahToast('Template Denah Ruang 5 berhasil diunduh.');
+    }
+
+    function applyImportedDenah() {
+      renderSeatGrid();
+      closeImportDenahModal();
+      showDenahToast('Denah duduk Ruang 5 berhasil disimpan & diterapkan.');
+    }
+
+    function autoArrangeSeats() {
+      const filled = seats.filter((s) => Boolean(s.name));
+      const empty = seats.filter((s) => !s.name);
+      for (let i = filled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = { name: filled[i].name, nisn: filled[i].nisn, kelas: filled[i].kelas };
+        filled[i].name = filled[j].name; filled[i].nisn = filled[j].nisn; filled[i].kelas = filled[j].kelas;
+        filled[j].name = tmp.name; filled[j].nisn = tmp.nisn; filled[j].kelas = tmp.kelas;
+      }
+      renderSeatGrid();
+      showDenahToast('Susunan kursi Ruang 5 disusun otomatis.');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeImportDenahModal();
     });
+
+    renderSeatGrid();
   </script>
-
-
 
   <script>
     (function () {
