@@ -296,9 +296,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </section>
 
         <div class="flex flex-col gap-3 animate-fade-up-delay-1">
-          <!-- Action Button -->
-          <section aria-label="Aksi Mata Pelajaran" class="flex items-center justify-end gap-gutter-md">
-            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_mata_pelajaran_baru/code.html" class="inline-flex items-center justify-center h-10 rounded-md bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 shrink-0 w-9 h-9 rounded-lg" aria-label="Tambah Mata Pelajaran" title="Tambah Mata Pelajaran" data-tooltip="Tambah Mata Pelajaran"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
+          <!-- Search, Filters & Add Action Bar -->
+          <section aria-label="Filter dan Aksi Mata Pelajaran" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative w-full sm:w-80">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="mapel-search-input" type="search" oninput="filterMapel(true)" placeholder="Cari kode, nama mapel, atau guru pengampu..." aria-label="Cari mata pelajaran" class="w-full h-10 rounded-full border border-outline-variant bg-surface-container-lowest pl-10 pr-4 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs transition-colors">
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="mapel-kktp-filter" class="sr-only">Filter Batas KKTP</label>
+                <select id="mapel-kktp-filter" onchange="filterMapel(true)" aria-label="Filter Batas KKTP" class="h-10 rounded-full border border-outline-variant bg-surface-container-lowest pl-4 pr-9 font-label text-label-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs cursor-pointer transition-colors">
+                  <option value="">Semua KKTP</option>
+                  <option value="80">KKTP 80</option>
+                  <option value="75">KKTP 75</option>
+                </select>
+                <label for="mapel-guru-filter" class="sr-only">Filter Guru Pengampu</label>
+                <select id="mapel-guru-filter" onchange="filterMapel(true)" aria-label="Filter Guru Pengampu" class="h-10 rounded-full border border-outline-variant bg-surface-container-lowest pl-4 pr-9 font-label text-label-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-xs cursor-pointer transition-colors">
+                  <option value="">Semua Pengampu</option>
+                  <option value="Gita Ayu Pradira, M.Pd., Gr.">Gita Ayu Pradira, M.Pd., Gr.</option>
+                  <option value="Sayang Ayu Setiani, M.Pd.">Sayang Ayu Setiani, M.Pd.</option>
+                  <option value="Nadiya Lathifah Hani, M.Pd., Gr.">Nadiya Lathifah Hani, M.Pd., Gr.</option>
+                  <option value="Fadhila Yudhi H, S.Pd., Gr.">Fadhila Yudhi H, S.Pd., Gr.</option>
+                  <option value="Mustofa Yulian Said, S.Pd.">Mustofa Yulian Said, S.Pd.</option>
+                  <option value="Puspita M. A. Dewantari, M.Pd.">Puspita M. A. Dewantari, M.Pd.</option>
+                  <option value="Nur Alsa Wulan Safitri, S.Pd.">Nur Alsa Wulan Safitri, S.Pd.</option>
+                  <option value="Amarudin Annas, M.Pd., Gr.">Amarudin Annas, M.Pd., Gr.</option>
+                  <option value="Edwin Hario Pratama, S.Pd.">Edwin Hario Pratama, S.Pd.</option>
+                  <option value="Lutfi Syahrin, S.H., M.Pd., Gr.">Lutfi Syahrin, S.H., M.Pd., Gr.</option>
+                  <option value="Catarina Renatha Intan Palmania, S.Pd.">Catarina Renatha Intan Palmania, S.Pd.</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 shrink-0">
+              <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../tambah_mata_pelajaran_baru/code.html" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary text-on-primary shadow-xs hover:bg-primary-hover hover:shadow-card active:scale-[0.98] transition-all duration-200 shrink-0" aria-label="Tambah Mata Pelajaran" title="Tambah Mata Pelajaran" data-tooltip="Tambah Mata Pelajaran"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></a>
+            </div>
           </section>
 
           <!-- Subjects Table -->
@@ -324,8 +355,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-outline-variant">
-                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+              <tbody id="mapel-table-body" class="divide-y divide-outline-variant">
+                <tr data-mapel-row data-kode="BIG" data-nama="Bahasa Inggris" data-kktp="80" data-guru="Gita Ayu Pradira, M.Pd., Gr." class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">BIG</span>
                   </td>
@@ -348,12 +379,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <div class="inline-flex items-center gap-3">
                       <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                       <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
-                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
 
-                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <tr data-mapel-row data-kode="BIJ" data-nama="Bahasa Jawa" data-kktp="80" data-guru="Sayang Ayu Setiani, M.Pd." class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">BIJ</span>
                   </td>
@@ -376,12 +407,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <div class="inline-flex items-center gap-3">
                       <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                       <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
-                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
 
-                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <tr data-mapel-row data-kode="BIN" data-nama="Bahasa Indonesia" data-kktp="80" data-guru="Nadiya Lathifah Hani, M.Pd., Gr." class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">BIN</span>
                   </td>
@@ -404,12 +435,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <div class="inline-flex items-center gap-3">
                       <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                       <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
-                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
 
-                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <tr data-mapel-row data-kode="BK" data-nama="Bimbingan Konseling" data-kktp="80" data-guru="Fadhila Yudhi H, S.Pd., Gr." class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">BK</span>
                   </td>
@@ -432,12 +463,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <div class="inline-flex items-center gap-3">
                       <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                       <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
-                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
 
-                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <tr data-mapel-row data-kode="INF" data-nama="Informatika" data-kktp="80" data-guru="Mustofa Yulian Said, S.Pd." class="hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">INF</span>
                   </td>
@@ -460,12 +491,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <div class="inline-flex items-center gap-3">
                       <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                       <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
-                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
 
-                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <tr data-mapel-row data-kode="IPA" data-nama="Ilmu Pengetahuan Alam" data-kktp="80" data-guru="Puspita M. A. Dewantari, M.Pd., Nur Alsa Wulan Safitri, S.Pd." class="hidden hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">IPA</span>
                   </td>
@@ -494,12 +525,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <div class="inline-flex items-center gap-3">
                       <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                       <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
-                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
 
-                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <tr data-mapel-row data-kode="IPS" data-nama="Ilmu Pengetahuan Sosial" data-kktp="80" data-guru="Amarudin Annas, M.Pd., Gr." class="hidden hover:bg-surface-container-low transition-colors duration-state-change">
                   <td class="pl-5 pr-3 py-3 whitespace-nowrap">
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">IPS</span>
                   </td>
@@ -522,12 +553,117 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <div class="inline-flex items-center gap-3">
                       <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
                       <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
-                      <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
                     </div>
                   </td>
                 </tr>
+
+                <tr data-mapel-row data-kode="MTK" data-nama="Matematika" data-kktp="80" data-guru="Edwin Hario Pratama, S.Pd." class="hidden hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="pl-5 pr-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">MTK</span>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Matematika</span>
+                      <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>
+                      Edwin Hario Pratama, S.Pd.
+                    </span>
+                  </td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-mapel-row data-kode="PAI" data-nama="Pendidikan Agama Islam" data-kktp="80" data-guru="Lutfi Syahrin, S.H., M.Pd., Gr." class="hidden hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="pl-5 pr-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">PAI</span>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Pendidikan Agama Islam</span>
+                      <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>
+                      Lutfi Syahrin, S.H., M.Pd., Gr.
+                    </span>
+                  </td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-mapel-row data-kode="PKN" data-nama="Pendidikan Pancasila" data-kktp="80" data-guru="Catarina Renatha Intan Palmania, S.Pd." class="hidden hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="pl-5 pr-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm" data-design-text-token="label-sm">PKN</span>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-headline font-bold text-label-lg text-on-surface" data-design-text-token="label-lg">Pendidikan Pancasila</span>
+                      <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">1 Guru Pengampu</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container/60 text-on-primary-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">80</span>
+                  </td>
+                  <td class="px-3 py-3 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">person</span>
+                      Catarina Renatha Intan Palmania, S.Pd.
+                    </span>
+                  </td>
+                  <td class="pl-3 pr-5 py-3 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-3">
+                      <a href="../detail_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low" aria-label="Detail" title="Detail" data-tooltip="Detail"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span></a>
+                      <a href="../edit_mata_pelajaran/code.html" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-primary hover:bg-primary-container/50" aria-label="Edit" title="Edit" data-tooltip="Edit"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></a>
+                      <button type="button" onclick="deleteMapelRow(this)" class="inline-flex items-center justify-center w-8 h-8 rounded-lg transition-colors duration-state-change text-on-error-container hover:bg-error-container/70" aria-label="Hapus" title="Hapus" data-tooltip="Hapus"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr id="mapel-empty-row" hidden>
+                  <td colspan="5" class="px-5 py-8 text-center font-body text-body-sm text-on-surface-variant">Tidak ada mata pelajaran yang sesuai dengan pencarian atau filter.</td>
+                </tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="mapel-pagination-bar" class="px-5 py-3.5 bg-surface-container-lowest border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <p id="mapel-pagination-info" class="font-body text-label-sm text-on-surface-variant">Menampilkan <span class="font-semibold text-on-surface">1–5</span> dari <span class="font-semibold text-on-surface">10</span> mata pelajaran</p>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="mapel-prev-btn" onclick="changeMapelPage(-1)" disabled aria-label="Halaman sebelumnya" class="w-8 h-8 rounded-full border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface-variant hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <div id="mapel-page-numbers" class="flex items-center gap-1.5">
+                <button type="button" onclick="goToMapelPage(1)" class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center transition-colors">1</button>
+                <button type="button" onclick="goToMapelPage(2)" class="w-8 h-8 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm flex items-center justify-center transition-colors">2</button>
+              </div>
+              <button type="button" id="mapel-next-btn" onclick="changeMapelPage(1)" aria-label="Halaman berikutnya" class="w-8 h-8 rounded-full border border-outline-variant bg-surface-container-lowest font-label text-label-sm text-on-surface hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
           </div>
         </section>
         </div>
@@ -602,6 +738,98 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function saveMapel(e) {
       e.preventDefault();
       closeMapelModal();
+    }
+
+    var mapelCurrentPage = 1;
+    var MAPEL_PAGE_SIZE = 5;
+
+    function goToMapelPage(page) {
+      mapelCurrentPage = page;
+      filterMapel(false);
+    }
+
+    function changeMapelPage(delta) {
+      goToMapelPage(mapelCurrentPage + delta);
+    }
+
+    function deleteMapelRow(btn) {
+      var row = btn && btn.closest ? btn.closest('[data-mapel-row]') : null;
+      if (!row) return;
+      var nama = row.getAttribute('data-nama') || 'mata pelajaran ini';
+      if (confirm('Hapus ' + nama + ' dari daftar prototipe?')) {
+        row.remove();
+        filterMapel(false);
+      }
+    }
+
+    function filterMapel(resetPage) {
+      if (resetPage) mapelCurrentPage = 1;
+      var searchInput = document.getElementById('mapel-search-input');
+      var kktpFilter = document.getElementById('mapel-kktp-filter');
+      var guruFilter = document.getElementById('mapel-guru-filter');
+      var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      var kktpVal = kktpFilter ? kktpFilter.value : '';
+      var guruVal = guruFilter ? guruFilter.value.toLowerCase() : '';
+
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-mapel-row]'));
+      var matched = rows.filter(function (row) {
+        var kode = (row.getAttribute('data-kode') || '').toLowerCase();
+        var nama = (row.getAttribute('data-nama') || '').toLowerCase();
+        var kktp = row.getAttribute('data-kktp') || '';
+        var guru = (row.getAttribute('data-guru') || '').toLowerCase();
+        var matchQuery = !query || kode.indexOf(query) !== -1 || nama.indexOf(query) !== -1 || guru.indexOf(query) !== -1;
+        var matchKktp = !kktpVal || kktp === kktpVal;
+        var matchGuru = !guruVal || guru.indexOf(guruVal) !== -1;
+        return matchQuery && matchKktp && matchGuru;
+      });
+
+      var total = matched.length;
+      var totalPages = Math.max(1, Math.ceil(total / MAPEL_PAGE_SIZE));
+      if (mapelCurrentPage > totalPages) mapelCurrentPage = totalPages;
+      if (mapelCurrentPage < 1) mapelCurrentPage = 1;
+
+      var startIdx = (mapelCurrentPage - 1) * MAPEL_PAGE_SIZE;
+      var endIdx = startIdx + MAPEL_PAGE_SIZE;
+
+      rows.forEach(function (row) {
+        row.classList.add('hidden');
+      });
+      matched.forEach(function (row, idx) {
+        if (idx >= startIdx && idx < endIdx) {
+          row.classList.remove('hidden');
+        }
+      });
+
+      var emptyRow = document.getElementById('mapel-empty-row');
+      if (emptyRow) emptyRow.hidden = total > 0;
+
+      var infoEl = document.getElementById('mapel-pagination-info');
+      var prevBtn = document.getElementById('mapel-prev-btn');
+      var nextBtn = document.getElementById('mapel-next-btn');
+      var pageNumsEl = document.getElementById('mapel-page-numbers');
+
+      if (infoEl) {
+        if (total === 0) {
+          infoEl.innerHTML = 'Menampilkan <span class="font-semibold text-on-surface">0</span> mata pelajaran';
+        } else {
+          var shownStart = startIdx + 1;
+          var shownEnd = Math.min(endIdx, total);
+          infoEl.innerHTML = 'Menampilkan <span class="font-semibold text-on-surface">' + shownStart + '–' + shownEnd + '</span> dari <span class="font-semibold text-on-surface">' + total + '</span> mata pelajaran';
+        }
+      }
+      if (prevBtn) prevBtn.disabled = mapelCurrentPage <= 1 || total === 0;
+      if (nextBtn) nextBtn.disabled = mapelCurrentPage >= totalPages || total === 0;
+
+      if (pageNumsEl) {
+        var html = '';
+        for (var p = 1; p <= totalPages; p++) {
+          var activeCls = p === mapelCurrentPage
+            ? 'bg-primary text-on-primary'
+            : 'border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low';
+          html += '<button type="button" onclick="goToMapelPage(' + p + ')" class="w-8 h-8 rounded-full ' + activeCls + ' font-label text-label-sm flex items-center justify-center transition-colors">' + p + '</button>';
+        }
+        pageNumsEl.innerHTML = html;
+      }
     }
   </script>
 
